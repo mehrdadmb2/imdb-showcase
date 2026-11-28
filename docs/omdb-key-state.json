@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-28T19:10:29.146112+00:00",
+  "updated_at": "2026-11-28T19:56:44.849620+00:00",
   "keys": {
     "85c6a9535c01": {
       "label": "key-1",
@@ -9,13 +9,13 @@
       "total_success": 920,
       "total_not_found": 0,
       "total_errors": 5,
-      "last_status": "active",
+      "last_status": "not_tested",
       "last_error": "Error getting data.",
       "daily_date": "2026-11-28",
       "daily_requests": 1,
       "daily_success": 1,
       "daily_errors": 0,
-      "last_seen_at": "2026-11-28T19:10:29.146092+00:00"
+      "last_seen_at": "2026-11-28T19:56:44.849608+00:00"
     },
     "409c1abd8842": {
       "label": "key-2",
@@ -24,13 +24,13 @@
       "total_success": 906,
       "total_not_found": 0,
       "total_errors": 1,
-      "last_status": "active",
+      "last_status": "not_tested",
       "last_error": "Incorrect IMDb ID.",
       "daily_date": "2026-11-28",
       "daily_requests": 1,
       "daily_success": 1,
       "daily_errors": 0,
-      "last_seen_at": "2026-11-28T19:10:29.146101+00:00"
+      "last_seen_at": "2026-11-28T19:56:44.849613+00:00"
     },
     "b9708d2c4dbb": {
       "label": "key-3",
@@ -39,13 +39,13 @@
       "total_success": 903,
       "total_not_found": 0,
       "total_errors": 0,
-      "last_status": "active",
+      "last_status": "not_tested",
       "last_error": "",
       "daily_date": "2026-11-28",
       "daily_requests": 1,
       "daily_success": 1,
       "daily_errors": 0,
-      "last_seen_at": "2026-11-28T19:10:29.146106+00:00"
+      "last_seen_at": "2026-11-28T19:56:44.849616+00:00"
     },
     "2caed1031b1c": {
       "label": "key-4",
@@ -60,7 +60,7 @@
       "daily_requests": 0,
       "daily_success": 0,
       "daily_errors": 0,
-      "last_seen_at": "2026-11-28T19:10:29.146109+00:00"
+      "last_seen_at": "2026-11-28T19:56:44.849618+00:00"
     }
   }
 }
