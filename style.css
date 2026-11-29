@@ -418,3 +418,7 @@ footer p:last-child { font-size: 11px; margin-top: 4px; }
 .top-movie-rating strong{display:block;color:#7effcb;font-size:14px;white-space:nowrap}
 .top-movie-rating small{display:block;color:var(--text-muted);font-size:8px;margin-top:2px}
 @media(max-width:560px){.movie-ranking-meta{font-size:8px}.top-movie-item{gap:8px}.top-movie-rating{min-width:60px}}
+
+/* Dynamic age badge for the saved watch/rating date. */
+.watch-age-badge{display:flex;align-items:center;gap:4px;flex-wrap:wrap;width:fit-content;max-width:100%;margin-top:6px;padding:4px 7px;border:1px solid rgba(126,255,203,.18);border-radius:9px;background:linear-gradient(110deg,rgba(85,239,196,.085),rgba(108,92,231,.07));color:#aef5d7;font-size:9px;line-height:1.5;box-shadow:inset 0 0 16px rgba(85,239,196,.025)}.watch-age-badge .watch-age-icon{font-size:10px}.watch-age-badge .watch-age-copy{font-weight:700}.watch-age-badge small{font-size:8px;color:var(--text-muted)}.top-movie-age{margin-top:4px;color:#9af0ce;font-size:9px;line-height:1.55}.top-movie-age span{color:var(--text-muted);font-size:8px}
+@media(max-width:560px){.watch-age-badge{font-size:8px;padding:3px 6px}.watch-age-badge small{font-size:7px}.top-movie-age{font-size:8px}}

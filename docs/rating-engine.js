@@ -36,7 +36,7 @@
   }
 
   function dateRated(movie) {
-    return String(movie?.date_rated ?? movie?.raw_csv?.['Date Rated'] ?? '').trim();
+    return String(movie?.date_rated || movie?.raw_csv?.['Date Rated'] || '').trim();
   }
 
   function dateValue(value) {
@@ -94,5 +94,105 @@
     return Math.round(n).toLocaleString('en-US');
   }
 
-  root.CinemaVaultRating = Object.freeze({ CONFIG, metrics, compare, voteCount, dateRated, dateValue, formatVotes });
+  // Date Rated is exported as a calendar date (YYYY-MM-DD). Keep all clients
+  // on the same Asia/Tehran calendar so the website and Telegram never differ
+  // by one day around midnight or because of the visitor's browser timezone.
+  function calendarParts(value) {
+    const raw = String(value ?? '').trim();
+    if (!raw) return null;
+    const match = raw.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    let parts;
+    if (match) {
+      parts = { year: Number(match[1]), month: Number(match[2]), day: Number(match[3]) };
+    } else {
+      const parsed = new Date(raw);
+      if (!Number.isFinite(parsed.getTime())) return null;
+      parts = { year: parsed.getUTCFullYear(), month: parsed.getUTCMonth() + 1, day: parsed.getUTCDate() };
+    }
+    if (parts.month < 1 || parts.month > 12 || parts.day < 1 || parts.day > new Date(Date.UTC(parts.year, parts.month, 0)).getUTCDate()) return null;
+    return parts;
+  }
+
+  function tehranToday(now = Date.now()) {
+    const date = new Date(now);
+    if (!Number.isFinite(date.getTime())) return null;
+    const values = Object.fromEntries(new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Asia/Tehran', year: 'numeric', month: '2-digit', day: '2-digit'
+    }).formatToParts(date).filter(part => part.type !== 'literal').map(part => [part.type, Number(part.value)]));
+    return { year: values.year, month: values.month, day: values.day };
+  }
+
+  function ordinalDay(parts) {
+    return Math.floor(Date.UTC(parts.year, parts.month - 1, parts.day) / 86400000);
+  }
+
+  function addCalendarMonths(start, count) {
+    const index = start.year * 12 + (start.month - 1) + count;
+    const year = Math.floor(index / 12);
+    const month = index % 12 + 1;
+    const lastDay = new Date(Date.UTC(year, month, 0)).getUTCDate();
+    return { year, month, day: Math.min(start.day, lastDay) };
+  }
+
+  function watchAge(movie, now = Date.now()) {
+    const ratedDate = dateRated(movie);
+    const start = calendarParts(ratedDate);
+    const end = tehranToday(now);
+    if (!start || !end) return null;
+
+    const difference = ordinalDay(end) - ordinalDay(start);
+    if (difference < 0) {
+      return { totalDays: Math.abs(difference), years: 0, months: 0, days: Math.abs(difference), isFuture: true, ratedDate };
+    }
+
+    let totalMonths = (end.year - start.year) * 12 + (end.month - start.month);
+    while (totalMonths > 0 && ordinalDay(addCalendarMonths(start, totalMonths)) > ordinalDay(end)) totalMonths--;
+    const anniversary = addCalendarMonths(start, totalMonths);
+    const remainderDays = ordinalDay(end) - ordinalDay(anniversary);
+    return {
+      totalDays: difference,
+      years: Math.floor(totalMonths / 12),
+      months: totalMonths % 12,
+      days: remainderDays,
+      isFuture: false,
+      ratedDate
+    };
+  }
+
+  function formatWatchAge(movie, now = Date.now(), locale = 'fa-IR') {
+    const age = watchAge(movie, now);
+    if (!age) return null;
+    const isPersian = String(locale).toLowerCase().startsWith('fa');
+    const fmt = value => Math.round(value).toLocaleString(locale);
+    if (age.isFuture) {
+      return {
+        ...age,
+        display: isPersian ? `${fmt(age.totalDays)} روز تا تاریخ ثبت` : `in ${fmt(age.totalDays)} days`,
+        totalDaysLabel: isPersian ? `${fmt(age.totalDays)} روز تا آن تاریخ` : `${fmt(age.totalDays)} days until then`,
+        title: isPersian ? `مبنای محاسبه: Date Rated (${age.ratedDate})` : `Based on Date Rated (${age.ratedDate})`
+      };
+    }
+    if (age.totalDays === 0) {
+      return {
+        ...age,
+        display: isPersian ? 'امروز' : 'Today',
+        totalDaysLabel: isPersian ? '۰ روز گذشته' : '0 days elapsed',
+        title: isPersian ? `مبنای محاسبه: Date Rated (${age.ratedDate})` : `Based on Date Rated (${age.ratedDate})`
+      };
+    }
+
+    const parts = [];
+    if (age.years) parts.push(isPersian ? `${fmt(age.years)} سال` : `${fmt(age.years)} ${age.years === 1 ? 'year' : 'years'}`);
+    if (age.months) parts.push(isPersian ? `${fmt(age.months)} ماه` : `${fmt(age.months)} ${age.months === 1 ? 'month' : 'months'}`);
+    if (age.days) parts.push(isPersian ? `${fmt(age.days)} روز` : `${fmt(age.days)} ${age.days === 1 ? 'day' : 'days'}`);
+    if (!parts.length) parts.push(isPersian ? `${fmt(age.totalDays)} روز` : `${fmt(age.totalDays)} days`);
+    return {
+      ...age,
+      display: `${parts.join(isPersian ? ' و ' : ', ')}${isPersian ? ' پیش' : ' ago'}`,
+      totalDaysLabel: isPersian ? `${fmt(age.totalDays)} روز گذشته` : `${fmt(age.totalDays)} days elapsed`,
+      title: isPersian ? `مبنای محاسبه: Date Rated (${age.ratedDate})` : `Based on Date Rated (${age.ratedDate})`
+    };
+  }
+
+  root.CinemaVaultRating = Object.freeze({ CONFIG, metrics, compare, voteCount, dateRated, dateValue, formatVotes, watchAge, formatWatchAge });
 })(typeof window !== 'undefined' ? window : globalThis);

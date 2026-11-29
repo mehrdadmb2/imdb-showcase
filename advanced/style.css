@@ -31,3 +31,6 @@
 .vault-mini{color:#7effcb!important;font:900 10px var(--display);white-space:nowrap}
 .card-votes{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:6px;color:var(--muted);font-size:8px;line-height:1.6}
 .card-votes span{opacity:.5}
+
+/* Dynamic time since the IMDb watch/rating date. */
+.card-watch-age{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-top:7px;padding:5px 7px;border:1px solid rgba(33,241,168,.16);border-radius:9px;background:linear-gradient(110deg,rgba(33,241,168,.075),rgba(130,110,255,.055));color:#aef5d7;font-size:8px;line-height:1.55}.card-watch-age small{color:var(--muted);font-size:7px}.latest-age{margin-top:6px;color:#b7f8df;font-size:8px;line-height:1.55;text-shadow:0 1px 10px rgba(33,241,168,.12)}.detail-card.watch-age-detail{border-color:rgba(33,241,168,.22)}

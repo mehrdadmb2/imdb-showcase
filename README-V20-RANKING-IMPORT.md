@@ -1,4 +1,4 @@
-# Cinema Vault v2.0.1 — ranking & CSV import
+# Cinema Vault v2.0.2 — ranking & CSV import
 
 ## Vault Rank
 
@@ -25,3 +25,6 @@ After the data workflow succeeds, `.github/workflows/ping-telegram-worker.yml` i
 - Confirm the GitHub token used by the Worker has Contents read/write and Actions read/write on this repository.
 - Set the same `WORKER_PING_SECRET` in Cloudflare Worker secrets and GitHub Actions repository secrets.
 - Keep the deployed Worker hostname and Telegram webhook secret unchanged unless the webhook setup is also updated.
+
+### Watch-age display
+The Classic and Advanced websites and Telegram Worker show a live elapsed-time label for each title using the IMDb CSV `Date Rated` field. The label includes calendar years/months/days and total elapsed days, calculated in the `Asia/Tehran` timezone. The exported dataset does not contain a separate `Watch Date` column, so this is explicitly the age of the recorded rating/watch-log date, not an independently verified viewing timestamp.

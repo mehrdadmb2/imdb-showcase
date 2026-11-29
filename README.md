@@ -1,4 +1,4 @@
-# IMDb Showcase — Cinema Vault v2.0.1
+# IMDb Showcase — Cinema Vault v2.0.2
 
 A personal IMDb library with a shared ranking model, resilient metadata pipeline, Classic + Advanced GitHub Pages interfaces, and a Cloudflare Telegram Worker.
 
@@ -103,3 +103,15 @@ Set the Pages build/deploy source to GitHub Actions (the included workflow deplo
 ## Preserve the existing poster cache
 
 The attached RAR did not contain the local poster assets. The current GitHub `main` tree has 1,718 files in `docs/posters/`. Apply this source update as a merge over your existing repository and keep `docs/posters/` intact; the update bundle does not delete or replace those assets. See [UPDATE-INSTRUCTIONS-FA.md](UPDATE-INSTRUCTIONS-FA.md).
+
+### Watch-age display
+The Classic and Advanced websites and Telegram Worker show a live elapsed-time label for each title using the IMDb CSV `Date Rated` field. The label includes calendar years/months/days and total elapsed days, calculated in the `Asia/Tehran` timezone. The exported dataset does not contain a separate `Watch Date` column, so this is explicitly the age of the recorded rating/watch-log date, not an independently verified viewing timestamp.
+
+
+## What's new in v2.0.2
+
+- Added a live elapsed-time display beside each title in Classic and Advanced pages, ranking rows, and the title detail view.
+- Added the same elapsed-time value to Telegram search/list cards, compact title captions, full details and new-title notifications.
+- Shows calendar years, months and remaining days plus the total elapsed-day count. The calculation uses the `Asia/Tehran` calendar and refreshes every minute / when the tab becomes visible.
+- The source data has `Date Rated`, not a separate `Watch Date`; labels therefore describe the age of the IMDb rating/watch-log date.
+- Added regression coverage for month boundaries, leap-day anniversaries, future/missing dates and browser/Worker calculation parity.

@@ -80,6 +80,30 @@
         return window.CinemaVaultRating?.formatVotes(value) || Math.round(toNumber(value)).toLocaleString('en-US');
     }
 
+    function watchAgeInfo(movie, locale = 'fa-IR') {
+        return window.CinemaVaultRating?.formatWatchAge(movie, Date.now(), locale) || null;
+    }
+
+    function refreshWatchAgeDisplays() {
+        const byId = new Map(allMovies.map(movie => [String(movie.imdb_id), movie]));
+        document.querySelectorAll('[data-watch-age-id]').forEach(element => {
+            const movie = byId.get(String(element.dataset.watchAgeId || ''));
+            if (!movie) return;
+            const age = watchAgeInfo(movie);
+            if (!age) return;
+            element.title = age.title;
+            const mode = element.dataset.watchAgeMode;
+            if (mode === 'text') {
+                element.textContent = `${age.display} · ${age.totalDaysLabel}`;
+                return;
+            }
+            const copy = element.querySelector('.watch-age-copy');
+            const total = element.querySelector('.watch-age-total');
+            if (copy) copy.textContent = mode === 'paired' ? `⏳ ${age.display}` : age.display;
+            if (total) total.textContent = mode === 'paired' ? `(${age.totalDaysLabel})` : age.totalDaysLabel;
+        });
+    }
+
     function compareVaultRank(a, b) {
         return window.CinemaVaultRating?.compare(a, b)
             ?? ((rankingMetrics(b).score - rankingMetrics(a).score)
@@ -435,6 +459,7 @@
         const rating = toNumber(movie.user_rating);
         const ratingBadge = rating > 0 ? `${ratingEmoji(rating)} ${ratingLabel(rating)}` : '';
         const ratedDate = movie.date_rated ? formatDate(movie.date_rated) : '';
+        const watchAge = watchAgeInfo(movie);
         return `
         <div class="movie-card" data-imdb-id="${escapeHtml(movie.imdb_id)}" tabindex="0" role="button" aria-label="نمایش جزئیات ${safeTitle}">
             ${posterHtml}
@@ -442,6 +467,7 @@
                 <div class="movie-title">${safeTitle}</div>
                 <div class="movie-year">${escapeHtml(movie.year || 'N/A')}</div>
                 ${ratedDate ? `<div style="font-size:10px;color:var(--text-muted);margin-top:2px;">📅 ${escapeHtml(ratedDate)}</div>` : ''}
+                ${watchAge ? `<div class="watch-age-badge" data-watch-age-id="${escapeHtml(movie.imdb_id)}" data-watch-age-mode="badge" title="${escapeHtml(watchAge.title)}"><span class="watch-age-icon">⏳</span><span class="watch-age-copy">${escapeHtml(watchAge.display)}</span><small class="watch-age-total">${escapeHtml(watchAge.totalDaysLabel)}</small></div>` : ''}
                 <div class="movie-genres">${genres}</div>
                 <div class="movie-rating">
                     <span class="user-rating">⭐ ${rating || '?'}</span>
@@ -633,7 +659,8 @@
         const topEl = $('topMoviesList');
         if (topEl) topEl.innerHTML = top.length ? top.map((m,i) => {
             const r = rankingMetrics(m);
-            return `<div class="top-movie-item" data-id="${escapeHtml(m.imdb_id)}"><div class="top-movie-rank">#${i+1}</div><div class="top-movie-info"><div class="title">${escapeHtml(m.title)}</div><div class="year">${escapeHtml(m.year || 'N/A')} • ${escapeHtml(splitValues(m.genres).slice(0,2).join(', '))} • 📅 ${escapeHtml(formatDate(m.date_rated))}</div><div class="top-movie-sub">شما ${r.personalRating.toFixed(1)} · IMDb ${r.imdbRating ? r.imdbRating.toFixed(1) : '—'} · ${escapeHtml(formatVotes(r.votes))} رأی</div></div><div class="top-movie-rating"><strong>🧠 ${r.score.toFixed(2)}</strong><small>Vault Rank</small></div></div>`;
+            const age = watchAgeInfo(m);
+            return `<div class="top-movie-item" data-id="${escapeHtml(m.imdb_id)}"><div class="top-movie-rank">#${i+1}</div><div class="top-movie-info"><div class="title">${escapeHtml(m.title)}</div><div class="year">${escapeHtml(m.year || 'N/A')} • ${escapeHtml(splitValues(m.genres).slice(0,2).join(', '))} • 📅 ${escapeHtml(formatDate(m.date_rated))}</div><div class="top-movie-sub">شما ${r.personalRating.toFixed(1)} · IMDb ${r.imdbRating ? r.imdbRating.toFixed(1) : '—'} · ${escapeHtml(formatVotes(r.votes))} رأی</div>${age ? `<div class="top-movie-age" data-watch-age-id="${escapeHtml(m.imdb_id)}" data-watch-age-mode="paired" title="${escapeHtml(age.title)}"><span class="watch-age-copy">⏳ ${escapeHtml(age.display)}</span> <span class="watch-age-total">(${escapeHtml(age.totalDaysLabel)})</span></div>` : ''}</div><div class="top-movie-rating"><strong>🧠 ${r.score.toFixed(2)}</strong><small>Vault Rank</small></div></div>`;
         }).join('') : '<p style="color:var(--text-muted);text-align:center;">هنوز عنوان امتیازدهی‌شده‌ای ثبت نشده است.</p>';
         const scoreTop = top.slice(0,10).reverse();
         createChart('scoreChart', 'bar', scoreTop.map(m => String(m.title).length > 22 ? `${String(m.title).slice(0,20)}…` : m.title), scoreTop.map(m => Number(rankingMetrics(m).score.toFixed(2))), ['#55efc4']);
@@ -692,6 +719,14 @@
         setText('modalVotes', `${formatVotes(rankingMetrics(movie).votes)} (${toNumber(rankingMetrics(movie).votes).toLocaleString('en-US')})`);
         setText('modalVaultScore', `${rankingMetrics(movie).score.toFixed(2)}/10 · IMDb تعدیل‌شده ${rankingMetrics(movie).bayesianImdb.toFixed(2)}`);
         setText('modalDateRated', formatDate(movie.date_rated));
+        const modalWatchAge = watchAgeInfo(movie);
+        setText('modalWatchAge', modalWatchAge ? `${modalWatchAge.display} · ${modalWatchAge.totalDaysLabel}` : 'تاریخ ثبت نشده');
+        const modalWatchAgeElement = $('modalWatchAge');
+        if (modalWatchAgeElement) {
+            modalWatchAgeElement.dataset.watchAgeId = String(movie.imdb_id || '');
+            modalWatchAgeElement.dataset.watchAgeMode = 'text';
+            if (modalWatchAge) modalWatchAgeElement.title = modalWatchAge.title;
+        }
         setText('modalOriginalTitle', movie.original_title || movie.title);
         setText('modalCountry', movie.country);
         setText('modalLanguage', movie.language);
@@ -874,6 +909,8 @@
 
     bindEvents();
     initializeControls();
+    window.setInterval(refreshWatchAgeDisplays, 60_000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshWatchAgeDisplays(); });
 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', loadMovies, { once: true });
     else loadMovies();

@@ -98,3 +98,36 @@ test('ranking is deterministic and tie-breaks by votes then rating date', () => 
   assert.equal(sorted[0].imdb_id, 'tt0000002');
   assert.equal(__test.ratingMetrics(sample, now).votes, 184977);
 });
+
+
+test('watch age returns calendar years, months, days and total days in Tehran time', () => {
+  const now = Date.parse('2026-11-29T12:00:00Z');
+  const age = __test.watchAge({ date_rated: '2026-10-01' }, now);
+  assert.deepEqual([age.years, age.months, age.days, age.totalDays, age.isFuture], [0, 1, 28, 59, false]);
+  assert.match(__test.formatWatchAge({ date_rated: '2026-10-01' }, now), /1 month, 28 days ago · 59 days elapsed/);
+});
+
+test('watch age handles leap-day anniversaries and missing/future dates safely', () => {
+  const leapAnniversary = __test.watchAge({ date_rated: '2024-02-29' }, Date.parse('2025-02-28T12:00:00Z'));
+  assert.deepEqual([leapAnniversary.years, leapAnniversary.months, leapAnniversary.days, leapAnniversary.totalDays], [1, 0, 0, 365]);
+  assert.equal(__test.watchAge({ date_rated: '' }, Date.now()), null);
+  const rawCsvDate = __test.watchAge({ date_rated: '', raw_csv: { 'Date Rated': '2026-11-28' } }, Date.parse('2026-11-29T12:00:00Z'));
+  assert.equal(rawCsvDate.totalDays, 1);
+  const future = __test.watchAge({ date_rated: '2026-12-02' }, Date.parse('2026-11-29T12:00:00Z'));
+  assert.equal(future.isFuture, true);
+  assert.equal(future.totalDays, 3);
+});
+
+test('browser and Telegram watch-age calculation stay in sync', async () => {
+  const source = await readFile(new URL('../../rating-engine.js', import.meta.url), 'utf8');
+  const context = { console, Intl, Date, Math, Object, String, Number };
+  context.window = context;
+  context.globalThis = context;
+  vm.runInNewContext(source, context);
+  const now = Date.parse('2026-11-29T12:00:00Z');
+  const movie = { date_rated: '2021-03-17' };
+  const browser = context.CinemaVaultRating.watchAge(movie, now);
+  const workerAge = __test.watchAge(movie, now);
+  for (const key of ['totalDays', 'years', 'months', 'days', 'isFuture']) assert.equal(browser[key], workerAge[key], `${key} differs`);
+  assert.equal(context.CinemaVaultRating.formatWatchAge(movie, now, 'en-US').display, __test.formatWatchAge(movie, now).split(' · ')[0]);
+});

@@ -1,4 +1,4 @@
-IMDb Showcase — Cinema Vault v2.0.1
+IMDb Showcase — Cinema Vault v2.0.2
 
 This package replaces the previous V4/V15 project snapshot. See README.md for the complete updated architecture and README-V20-RANKING-IMPORT.md for the ranking and CSV import design.
 
@@ -12,3 +12,6 @@ Important deployment notes:
 - The Worker GitHub token needs Contents read/write and Actions read/write for CSV import and workflow dispatch.
 
 See worker/README.md for exact Wrangler commands and verification steps.
+
+
+v2.0.2: Adds live calendar elapsed time since each title's IMDb Date Rated date (years/months/days + total days) to Classic, Advanced and Telegram, using Asia/Tehran time. The source CSV has no separate Watch Date column.

@@ -99,6 +99,31 @@
   function formatVotes(value) {
     return window.CinemaVaultRating?.formatVotes(value) || formatInt(value);
   }
+  function watchAgeInfo(movie, locale = 'fa-IR') {
+    return window.CinemaVaultRating?.formatWatchAge(movie, Date.now(), locale) || null;
+  }
+
+  function refreshWatchAgeDisplays() {
+    const byId = new Map(state.movies.map(movie => [String(movie.imdb_id), movie]));
+    document.querySelectorAll('[data-watch-age-id]').forEach(element => {
+      const movie = byId.get(String(element.dataset.watchAgeId || ''));
+      if (!movie) return;
+      const age = watchAgeInfo(movie);
+      if (!age) return;
+      element.title = age.title;
+      const mode = element.dataset.watchAgeMode;
+      if (mode === 'text') {
+        const detailValue = element.querySelector('.watch-age-copy');
+        if (detailValue) detailValue.textContent = `${age.display} · ${age.totalDaysLabel}`;
+        else element.textContent = `${age.display} · ${age.totalDaysLabel}`;
+        return;
+      }
+      const copy = element.querySelector('.watch-age-copy');
+      const total = element.querySelector('.watch-age-total');
+      if (copy) copy.textContent = mode === 'paired' ? `⏳ ${age.display}` : age.display;
+      if (total) total.textContent = mode === 'paired' ? `· ${age.totalDaysLabel}` : age.totalDaysLabel;
+    });
+  }
 
   function rankCompare(a, b) {
     return window.CinemaVaultRating?.compare(a, b)
@@ -356,6 +381,7 @@
         <div class="tags">${split(movie.genres).slice(0,3).map(g => `<span>${escapeHtml(g)}</span>`).join('')}</div>
         <div class="card-score"><span class="mine">${ratingEmoji(movie.user_rating)} ${movie.user_rating || '—'}</span><span class="imdb">IMDb ${escapeHtml(movie.imdb_rating || '—')}</span><b class="vault-mini">🧠 ${rank(movie).score.toFixed(2)}</b></div>
         <div class="card-votes">🗳️ ${escapeHtml(formatVotes(rank(movie).votes))} IMDb votes <span>·</span> 📅 ${escapeHtml(formatDate(movie.date_rated))}</div>
+        ${watchAgeInfo(movie) ? `<div class="card-watch-age" data-watch-age-id="${escapeHtml(movie.imdb_id)}" data-watch-age-mode="paired" title="${escapeHtml(watchAgeInfo(movie).title)}"><span class="watch-age-copy">⏳ ${escapeHtml(watchAgeInfo(movie).display)}</span><small class="watch-age-total">· ${escapeHtml(watchAgeInfo(movie).totalDaysLabel)}</small></div>` : ''}
       </div>
     </article>`;
   }
@@ -408,7 +434,7 @@
     const latest = [...state.movies].filter(m => m.date_rated).sort((a,b) => dateValue(b.date_rated)-dateValue(a.date_rated)).slice(0,6);
     box.innerHTML = latest.length ? latest.map(movie => `<article class="latest-card" data-id="${escapeHtml(movie.imdb_id)}">
       ${posterSrc(movie) ? `<img src="${escapeHtml(posterSrc(movie))}" alt="${escapeHtml(movie.title)}" loading="lazy" data-fallback="latest-${escapeHtml(movie.imdb_id)}">` : ''}
-      <div class="latest-copy"><b>${escapeHtml(movie.title)}</b><small>${formatDate(movie.date_rated)} • ⭐ ${movie.user_rating || '—'} • IMDb ${escapeHtml(movie.imdb_rating || '—')}</small><div class="latest-rating">🧠 ${rank(movie).score.toFixed(2)} · 🗳️ ${escapeHtml(formatVotes(rank(movie).votes))} رأی</div></div>
+      <div class="latest-copy"><b>${escapeHtml(movie.title)}</b><small>${formatDate(movie.date_rated)} • ⭐ ${movie.user_rating || '—'} • IMDb ${escapeHtml(movie.imdb_rating || '—')}</small><div class="latest-rating">🧠 ${rank(movie).score.toFixed(2)} · 🗳️ ${escapeHtml(formatVotes(rank(movie).votes))} رأی</div>${watchAgeInfo(movie) ? `<div class="latest-age" data-watch-age-id="${escapeHtml(movie.imdb_id)}" data-watch-age-mode="paired" title="${escapeHtml(watchAgeInfo(movie).title)}"><span class="watch-age-copy">⏳ ${escapeHtml(watchAgeInfo(movie).display)}</span> <span class="watch-age-total">· ${escapeHtml(watchAgeInfo(movie).totalDaysLabel)}</span></div>` : ''}</div>
     </article>`).join('') : '<div class="muted">No rated titles yet.</div>';
   }
 
@@ -472,12 +498,14 @@
     const details = [
       ['Year', movie.year], ['Runtime', formatRuntime(movie.runtime)], ['Rated', movie.rated], ['Released', movie.release_date],
       ['Genres', movie.genres], ['Director', movie.directors], ['Writer', movie.writer], ['Actors', movie.actors],
-      ['Country', movie.country], ['Language', movie.language], ['IMDb Votes', `${formatVotes(rank(movie).votes)} (${formatInt(rank(movie).votes)})`], ['Vault Rank', `${rank(movie).score.toFixed(2)}/10 · IMDb adjusted ${rank(movie).bayesianImdb.toFixed(2)}`], ['Date Rated', formatDate(movie.date_rated)],
+      ['Country', movie.country], ['Language', movie.language], ['IMDb Votes', `${formatVotes(rank(movie).votes)} (${formatInt(rank(movie).votes)})`], ['Vault Rank', `${rank(movie).score.toFixed(2)}/10 · IMDb adjusted ${rank(movie).bayesianImdb.toFixed(2)}`], ['Date Rated', formatDate(movie.date_rated)], ['Watch age', watchAgeInfo(movie) ? `${watchAgeInfo(movie).display} · ${watchAgeInfo(movie).totalDaysLabel}` : 'Date Rated unavailable'],
       ['Awards', movie.awards], ['Box Office', movie.box_office], ['Production', movie.production], ['Data Status', movie.data_status],
       ['Poster Status', movie.poster_status], ['Cache Updated', movie.cache_updated_at ? formatDate(movie.cache_updated_at) : '—']
     ];
     const detailGrid = $('modalDetails');
-    if (detailGrid) detailGrid.innerHTML = details.map(([k,v]) => `<div class="detail-card"><span>${escapeHtml(k)}</span><b>${escapeHtml(text(v,'—'))}</b></div>`).join('');
+    if (detailGrid) detailGrid.innerHTML = details.map(([k,v]) => k === 'Watch age'
+      ? `<div class="detail-card" data-watch-age-id="${escapeHtml(movie.imdb_id)}" data-watch-age-mode="text" title="${escapeHtml(watchAgeInfo(movie)?.title || '')}"><span>${escapeHtml(k)}</span><b class="watch-age-copy">${escapeHtml(text(v,'—'))}</b></div>`
+      : `<div class="detail-card"><span>${escapeHtml(k)}</span><b>${escapeHtml(text(v,'—'))}</b></div>`).join('');
 
     const seriesDetails = $('seriesDetails');
     if (seriesDetails) seriesDetails.innerHTML = buildSeriesDetails(movie);
@@ -695,4 +723,6 @@
   }
 
   init();
+  window.setInterval(refreshWatchAgeDisplays, 60_000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshWatchAgeDisplays(); });
 })();

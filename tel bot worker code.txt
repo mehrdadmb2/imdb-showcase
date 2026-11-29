@@ -2,7 +2,7 @@ var __defProp = Object.defineProperty;
 var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
 
 // src/index.js
-var VERSION = "2.0.1";
+var VERSION = "2.0.2";
 var SEARCH_PAGE_SIZE = 8;
 var MAX_DETAIL_CHARS = 3600;
 var MAX_IMPORT_ROWS = 25e3;
@@ -177,6 +177,54 @@ function dateRatedOf(movie) {
   return text(movie?.date_rated) || text(movie?.raw_csv?.["Date Rated"]);
 }
 __name(dateRatedOf, "dateRatedOf");
+function watchAge(movie, now = Date.now()) {
+  const ratedDate = dateRatedOf(movie);
+  const raw = String(ratedDate || "").trim();
+  if (!raw) return null;
+  const match = raw.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  let start;
+  if (match) start = { year: Number(match[1]), month: Number(match[2]), day: Number(match[3]) };
+  else {
+    const parsed = new Date(raw);
+    if (!Number.isFinite(parsed.getTime())) return null;
+    start = { year: parsed.getUTCFullYear(), month: parsed.getUTCMonth() + 1, day: parsed.getUTCDate() };
+  }
+  const validDay = start.month >= 1 && start.month <= 12 && start.day >= 1 && start.day <= new Date(Date.UTC(start.year, start.month, 0)).getUTCDate();
+  if (!validDay) return null;
+  const current = new Date(now);
+  if (!Number.isFinite(current.getTime())) return null;
+  const parts = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Tehran", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(current).filter((part) => part.type !== "literal").map((part) => [part.type, Number(part.value)]));
+  const end = { year: parts.year, month: parts.month, day: parts.day };
+  const ordinal = (date) => Math.floor(Date.UTC(date.year, date.month - 1, date.day) / 864e5);
+  const difference = ordinal(end) - ordinal(start);
+  if (difference < 0) return { totalDays: Math.abs(difference), years: 0, months: 0, days: Math.abs(difference), isFuture: true, ratedDate };
+  const addMonths = (date, count) => {
+    const index = date.year * 12 + date.month - 1 + count;
+    const year = Math.floor(index / 12);
+    const month = index % 12 + 1;
+    const lastDay = new Date(Date.UTC(year, month, 0)).getUTCDate();
+    return { year, month, day: Math.min(date.day, lastDay) };
+  };
+  let totalMonths = (end.year - start.year) * 12 + (end.month - start.month);
+  while (totalMonths > 0 && ordinal(addMonths(start, totalMonths)) > ordinal(end)) totalMonths--;
+  const anniversary = addMonths(start, totalMonths);
+  return { totalDays: difference, years: Math.floor(totalMonths / 12), months: totalMonths % 12, days: ordinal(end) - ordinal(anniversary), isFuture: false, ratedDate };
+}
+__name(watchAge, "watchAge");
+function formatWatchAge(movie, now = Date.now()) {
+  const age = watchAge(movie, now);
+  if (!age) return "Watch date unavailable";
+  const count = (value) => Math.round(value).toLocaleString("en-US");
+  if (age.isFuture) return `in ${count(age.totalDays)} days`;
+  if (age.totalDays === 0) return "Today · 0 days elapsed";
+  const parts = [];
+  if (age.years) parts.push(`${count(age.years)} ${age.years === 1 ? "year" : "years"}`);
+  if (age.months) parts.push(`${count(age.months)} ${age.months === 1 ? "month" : "months"}`);
+  if (age.days) parts.push(`${count(age.days)} ${age.days === 1 ? "day" : "days"}`);
+  if (!parts.length) parts.push(`${count(age.totalDays)} days`);
+  return `${parts.join(", ")} ago · ${count(age.totalDays)} days elapsed`;
+}
+__name(formatWatchAge, "formatWatchAge");
 function ratingMetrics(movie, now = Date.now()) {
   const personalRating = Math.max(0, Math.min(10, userRating(movie)));
   const imdb = Math.max(0, Math.min(10, num(imdbRating(movie), 0)));
@@ -619,6 +667,7 @@ async function showList(env, chatId, mode, query, offset, editMessageId = null, 
     lines.push(`${start + index + 1}. ${ratingEmoji(rating)} <b>${html(truncate(titleOf(movie), 72))}</b> (${html(yearOf(movie))})`);
     lines.push(`   👤 You: <b>${rating ? rating.toFixed(1) : "—"}</b>  ·  ⭐ IMDb: <b>${html(imdb || "—")}</b>  ·  🧠 Vault: <b>${rank.score.toFixed(2)}/10</b>`);
     lines.push(`   🗳️ <b>${intFmt(rank.votes)}</b> votes  ·  IMDb adjusted: <b>${rank.adjustedImdb.toFixed(2)}</b>  ·  📅 Rated: <b>${html(dateStamp(dateRatedOf(movie)))}</b>`);
+    lines.push(`   ⏳ Watch-log age: <b>${html(formatWatchAge(movie))}</b>`);
     lines.push(`   <code>${html(id)}</code>`);
     keyboard.push([{ text: `${ratingEmoji(rating)} ${truncate(titleOf(movie), 48)}`, callback_data: `m:${id}` }]);
   });
@@ -726,6 +775,7 @@ function compactMovieCaption(movie, options = {}) {
     `🧠 <b>Vault Rank: ${rank.score.toFixed(2)}/10</b> · ${rating ? `👤 You: <b>${rating.toFixed(1)}</b>` : "👤 You: —"} · ⭐ IMDb: <b>${html(imdb || "—")}</b>`,
     `🗳️ <b>${intFmt(rank.votes)}</b> IMDb votes · Bayesian IMDb: <b>${rank.adjustedImdb.toFixed(2)}</b>`,
     `🎬 ${html(type || "Title")}${runtime !== "—" ? ` · ⏱ ${html(runtime)}` : ""} · 📅 Rated: <b>${html(dateStamp(dateRatedOf(movie)))}</b>`,
+    `⏳ <b>Watch-log age:</b> ${html(formatWatchAge(movie))}`,
     `${genres ? `🎭 ${html(truncate(genres, 100))}` : ""}${director ? `${genres ? " · " : ""}🎥 ${html(truncate(director, 50))}` : ""}`
   ].filter(Boolean);
   const shortPlot = truncate(plot, 125);
@@ -774,6 +824,7 @@ function fullMovieDetails(movie, env) {
     `\u{1F3E2} Production: ${html(text(movie.production) || text(raw.Production) || "\u2014")}`,
     `\u{1F50E} Dataset status: <code>${html(text(movie.data_status, movie.omdb_found ? "fresh" : "csv-only"))}</code>`,
     `\u{1F5D3} Date rated: <b>${html(dateStamp(movie.date_rated || csv["Date Rated"]))}</b>`,
+    `⏳ Watch-log age: <b>${html(formatWatchAge(movie))}</b>`,
     `\u{1F194} IMDb ID: <code>${html(imdbId(movie))}</code>`
   ];
   if (seriesName || /episode/i.test(typeOf(movie))) rows.splice(3, 0, `\u{1F4FA} Series: <b>${html(seriesName || "\u2014")}</b>  \u2022  Season: <b>${season || "\u2014"}</b>  \u2022  Episode: <b>${episode || "\u2014"}</b>`);
@@ -1303,7 +1354,7 @@ function chunked(items, size) {
   return chunks;
 }
 __name(chunked, "chunked");
-var __test = { parseCsv, compareCsvSnapshots, ratingMetrics, compareVaultRank, ratingEmoji, runtimeHuman, queryKey, html, imdbId, titleOf, genresOf };
+var __test = { parseCsv, compareCsvSnapshots, ratingMetrics, compareVaultRank, ratingEmoji, runtimeHuman, queryKey, html, imdbId, titleOf, genresOf, watchAge, formatWatchAge };
 export {
   __test,
   index_default as default

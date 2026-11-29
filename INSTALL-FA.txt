@@ -1,0 +1,9 @@
+Cinema Vault v2.0.2 — Watch Age Update
+
+1) این ZIP را در ریشه Clone فعلی imdb-showcase استخراج کنید و فایل‌های هم‌نام را جایگزین کنید.
+2) پوشه docs/posters و تمام movies.json و src/ratings.csv را از نسخه فعلی خود حفظ کنید؛ این بسته آن‌ها را شامل نمی‌شود.
+3) برای Cloudflare فقط پوشه worker در بسته مستقل cinema-vault-worker-wrangler-v2.0.2.zip را استفاده کنید، یا worker/index.js همین بسته را جایگزین سورس Worker کنید.
+4) از پوشه worker دستور npm test را اجرا کنید؛ سپس npx wrangler deploy.
+5) Worker همان D1 و همان Secretهای قبلی را استفاده می‌کند؛ دیتابیس تازه نسازید و secretها را حذف نکنید.
+
+تاریخ مبنا Date Rated در CSV فعلی IMDb است و یک Watch Date جداگانه وجود ندارد. محاسبه در timezone Asia/Tehran انجام می‌شود.

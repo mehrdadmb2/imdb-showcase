@@ -1,10 +1,10 @@
-# Cinema Vault Telegram Worker v2.0.1
+# Cinema Vault Telegram Worker v2.0.2
 
 This folder is the standalone Wrangler deployment bundle. Deploy `index.js` as an ES-module Worker.
 
 ## 1) Preserve the existing D1 database
 
-Use the same D1 database currently bound as `DB`. Do not create a new database or run destructive migrations. The Worker v2.0.1 reuses the current table layout for:
+Use the same D1 database currently bound as `DB`. Do not create a new database or run destructive migrations. The Worker v2.0.2 reuses the current table layout for:
 
 - `subscribers`
 - `seen_titles`
@@ -60,7 +60,7 @@ Then inspect:
 Invoke-RestMethod https://imdb-showcase-telegram-bot.game-developer-mb.workers.dev/health
 ```
 
-Expected health fields include `ok: true`, `version: 2.0.1`, `databaseConfigured: true`, `botTokenConfigured: true`, `githubImportConfigured: true`, and `schedulerConfigured: true`.
+Expected health fields include `ok: true`, `version: 2.0.2`, `databaseConfigured: true`, `botTokenConfigured: true`, `githubImportConfigured: true`, and `schedulerConfigured: true`.
 
 ## 5) Verify GitHub automation
 
@@ -92,4 +92,9 @@ cd worker
 npm test
 ```
 
-The tests check formula parity between the website and Worker, IMDb vote confidence, rating-date recency, quoted CSV fields, and old/new CSV reconciliation.
+The tests check formula parity between the website and Worker, IMDb vote confidence, rating-date recency, watch-age calendar boundaries (including leap days and Tehran timezone parity), quoted CSV fields, and old/new CSV reconciliation.
+
+
+## 8) Watch-age labels
+
+List results (`/top`, `/latest`, `/series`, `/genre`, `/search`), compact movie captions, full movie details and new-title alerts include the elapsed time since the recorded IMDb `Date Rated` date. It is rendered as calendar years/months/days plus total days and uses the `Asia/Tehran` timezone to match both website versions. The source CSV has no separate `Watch Date` column; this is the age of the rating/watch-log date, not an independently verified view timestamp.
