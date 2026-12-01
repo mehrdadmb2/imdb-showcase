@@ -1,51 +1,51 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T01:52:09.258464+00:00",
+  "updated_at": "2026-12-01T18:36:31.021421+00:00",
   "keys": {
     "85c6a9535c01": {
       "label": "key-1",
       "fingerprint": "85c6a9535c01",
-      "total_requests": 929,
-      "total_success": 924,
+      "total_requests": 930,
+      "total_success": 925,
       "total_not_found": 0,
       "total_errors": 5,
       "last_status": "active",
       "last_error": "Error getting data.",
       "daily_date": "2026-12-01",
-      "daily_requests": 1,
-      "daily_success": 1,
+      "daily_requests": 2,
+      "daily_success": 2,
       "daily_errors": 0,
-      "last_seen_at": "2026-12-01T01:52:09.258446+00:00"
+      "last_seen_at": "2026-12-01T18:36:31.021405+00:00"
     },
     "409c1abd8842": {
       "label": "key-2",
       "fingerprint": "409c1abd8842",
-      "total_requests": 910,
-      "total_success": 909,
+      "total_requests": 911,
+      "total_success": 910,
       "total_not_found": 0,
       "total_errors": 1,
       "last_status": "active",
       "last_error": "Incorrect IMDb ID.",
       "daily_date": "2026-12-01",
-      "daily_requests": 1,
-      "daily_success": 1,
+      "daily_requests": 2,
+      "daily_success": 2,
       "daily_errors": 0,
-      "last_seen_at": "2026-12-01T01:52:09.258454+00:00"
+      "last_seen_at": "2026-12-01T18:36:31.021412+00:00"
     },
     "b9708d2c4dbb": {
       "label": "key-3",
       "fingerprint": "b9708d2c4dbb",
-      "total_requests": 906,
-      "total_success": 906,
+      "total_requests": 907,
+      "total_success": 907,
       "total_not_found": 0,
       "total_errors": 0,
       "last_status": "active",
       "last_error": "",
       "daily_date": "2026-12-01",
-      "daily_requests": 1,
-      "daily_success": 1,
+      "daily_requests": 2,
+      "daily_success": 2,
       "daily_errors": 0,
-      "last_seen_at": "2026-12-01T01:52:09.258458+00:00"
+      "last_seen_at": "2026-12-01T18:36:31.021416+00:00"
     },
     "2caed1031b1c": {
       "label": "key-4",
@@ -54,13 +54,13 @@
       "total_success": 904,
       "total_not_found": 0,
       "total_errors": 0,
-      "last_status": "active",
+      "last_status": "not_tested",
       "last_error": "",
       "daily_date": "2026-12-01",
       "daily_requests": 1,
       "daily_success": 1,
       "daily_errors": 0,
-      "last_seen_at": "2026-12-01T01:52:09.258462+00:00"
+      "last_seen_at": "2026-12-01T18:36:31.021419+00:00"
     }
   }
 }
