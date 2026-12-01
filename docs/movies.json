@@ -1,17 +1,17 @@
 {
   "schema_version": 6,
-  "last_manual_update": "2026-11-30T08:04:13.271424+00:00",
+  "last_manual_update": "2026-12-01T01:52:09.258225+00:00",
   "data_meta": {
     "source_records": 1827,
-    "cache_reused": 1818,
-    "api_attempts": 9,
-    "omdb_success": 9,
+    "cache_reused": 1823,
+    "api_attempts": 4,
+    "omdb_success": 4,
     "omdb_not_found": 0,
     "omdb_errors": 0,
     "stale_preserved": 0,
     "partial_records": 0,
     "records_missing_enrichment": 0,
-    "records_due_monthly_refresh": 9,
+    "records_due_monthly_refresh": 4,
     "records_deferred_retry": 0,
     "poster_reused": 1678,
     "poster_attempts": 95,
@@ -35,8 +35,8 @@
         "label": "key-1",
         "fingerprint": "85c6a9535c01",
         "status": "active",
-        "requests_this_run": 3,
-        "success_this_run": 3,
+        "requests_this_run": 1,
+        "success_this_run": 1,
         "not_found_this_run": 0,
         "errors_this_run": 0,
         "last_error": ""
@@ -45,8 +45,8 @@
         "label": "key-2",
         "fingerprint": "409c1abd8842",
         "status": "active",
-        "requests_this_run": 2,
-        "success_this_run": 2,
+        "requests_this_run": 1,
+        "success_this_run": 1,
         "not_found_this_run": 0,
         "errors_this_run": 0,
         "last_error": ""
@@ -55,8 +55,8 @@
         "label": "key-3",
         "fingerprint": "b9708d2c4dbb",
         "status": "active",
-        "requests_this_run": 2,
-        "success_this_run": 2,
+        "requests_this_run": 1,
+        "success_this_run": 1,
         "not_found_this_run": 0,
         "errors_this_run": 0,
         "last_error": ""
@@ -65,8 +65,8 @@
         "label": "key-4",
         "fingerprint": "2caed1031b1c",
         "status": "active",
-        "requests_this_run": 2,
-        "success_this_run": 2,
+        "requests_this_run": 1,
+        "success_this_run": 1,
         "not_found_this_run": 0,
         "errors_this_run": 0,
         "last_error": ""
@@ -1494,22 +1494,18 @@
       "plot": "Set in a post-apocalyptic world in which a virus has wiped out most of humanity, Survivors are being terrorized by roaming scavengers called \"Reapers.\" The protagonist is Hig, a pilot who survived the flu that killed everyone he knew, his wife included. He lives in the hangar of a small abandoned airport with his dog, his only neighbor a gun-toting ex-Marine. Hig sometimes heads off in his 1956 Cessna, where he can fish and pretend things are how they used to be. When a random transmission somehow beams through his radio, the voice ignites a hope deep inside him that a better life might exist if he flies a bit further. He risks it all to chase a possible haven in Grand Junction.",
       "rated": "R",
       "actors": "Jacob Elordi, Margaret Qualley, Josh Brolin",
-      "writer": "Mark L. Smith, Peter Heller",
+      "writer": "Peter Heller, Mark L. Smith",
       "country": "United Kingdom, United States",
       "language": "English",
       "awards": "",
-      "box_office": "$13,837,035",
+      "box_office": "$14,961,776",
       "production": "",
       "website": "",
       "metascore": "49",
       "ratings": [
         {
           "Source": "Internet Movie Database",
-          "Value": "6.5/10"
-        },
-        {
-          "Source": "Rotten Tomatoes",
-          "Value": "41%"
+          "Value": "6.2/10"
         },
         {
           "Source": "Metacritic",
@@ -1529,9 +1525,9 @@
         "Rated": "R",
         "Released": "28 Aug 2026",
         "Runtime": "118 min",
-        "Genre": "Action, Adventure, Drama",
+        "Genre": "Action, Sci-Fi, Thriller",
         "Director": "Ridley Scott",
-        "Writer": "Mark L. Smith, Peter Heller",
+        "Writer": "Peter Heller, Mark L. Smith",
         "Actors": "Jacob Elordi, Margaret Qualley, Josh Brolin",
         "Plot": "Set in a post-apocalyptic world in which a virus has wiped out most of humanity, Survivors are being terrorized by roaming scavengers called \"Reapers.\" The protagonist is Hig, a pilot who survived the flu that killed everyone he knew, his wife included. He lives in the hangar of a small abandoned airport with his dog, his only neighbor a gun-toting ex-Marine. Hig sometimes heads off in his 1956 Cessna, where he can fish and pretend things are how they used to be. When a random transmission somehow beams through his radio, the voice ignites a hope deep inside him that a better life might exist if he flies a bit further. He risks it all to chase a possible haven in Grand Junction.",
         "Language": "English",
@@ -1541,11 +1537,7 @@
         "Ratings": [
           {
             "Source": "Internet Movie Database",
-            "Value": "6.5/10"
-          },
-          {
-            "Source": "Rotten Tomatoes",
-            "Value": "41%"
+            "Value": "6.2/10"
           },
           {
             "Source": "Metacritic",
@@ -1553,21 +1545,21 @@
           }
         ],
         "Metascore": "49",
-        "imdbRating": "6.5",
-        "imdbVotes": "13,521",
+        "imdbRating": "6.2",
+        "imdbVotes": "34,523",
         "imdbID": "tt21285562",
         "Type": "movie",
         "DVD": "N/A",
-        "BoxOffice": "$13,837,035",
+        "BoxOffice": "$14,961,776",
         "Production": "N/A",
         "Website": "N/A",
         "Response": "True"
       },
       "omdb_found": true,
-      "data_status": "cached",
-      "data_fetched_at": "2026-10-31T18:13:47.565841+00:00",
-      "cache_updated_at": "2026-10-31T18:13:47.565841+00:00",
-      "last_api_attempt_at": "2026-10-31T18:13:47.565841+00:00",
+      "data_status": "fresh",
+      "data_fetched_at": "2026-12-01T01:51:24.432304+00:00",
+      "cache_updated_at": "2026-12-01T01:51:24.432304+00:00",
+      "last_api_attempt_at": "2026-12-01T01:51:24.432304+00:00",
       "next_retry_at": "",
       "failure_count": 0,
       "data_stale_reason": "",
@@ -1665,10 +1657,10 @@
         "Response": "True"
       },
       "omdb_found": true,
-      "data_status": "cached",
-      "data_fetched_at": "2026-10-31T18:13:47.868413+00:00",
-      "cache_updated_at": "2026-10-31T18:13:47.868413+00:00",
-      "last_api_attempt_at": "2026-10-31T18:13:47.868413+00:00",
+      "data_status": "fresh",
+      "data_fetched_at": "2026-12-01T01:51:24.505569+00:00",
+      "cache_updated_at": "2026-12-01T01:51:24.505569+00:00",
+      "last_api_attempt_at": "2026-12-01T01:51:24.505569+00:00",
       "next_retry_at": "",
       "failure_count": 0,
       "data_stale_reason": "",
@@ -1766,10 +1758,10 @@
         "Response": "True"
       },
       "omdb_found": true,
-      "data_status": "cached",
-      "data_fetched_at": "2026-10-31T18:13:48.020706+00:00",
-      "cache_updated_at": "2026-10-31T18:13:48.020706+00:00",
-      "last_api_attempt_at": "2026-10-31T18:13:48.020706+00:00",
+      "data_status": "fresh",
+      "data_fetched_at": "2026-12-01T01:51:24.577972+00:00",
+      "cache_updated_at": "2026-12-01T01:51:24.577972+00:00",
+      "last_api_attempt_at": "2026-12-01T01:51:24.577972+00:00",
       "next_retry_at": "",
       "failure_count": 0,
       "data_stale_reason": "",
@@ -1867,10 +1859,10 @@
         "Response": "True"
       },
       "omdb_found": true,
-      "data_status": "cached",
-      "data_fetched_at": "2026-10-31T18:13:48.167757+00:00",
-      "cache_updated_at": "2026-10-31T18:13:48.167757+00:00",
-      "last_api_attempt_at": "2026-10-31T18:13:48.167757+00:00",
+      "data_status": "fresh",
+      "data_fetched_at": "2026-12-01T01:51:24.671802+00:00",
+      "cache_updated_at": "2026-12-01T01:51:24.671802+00:00",
+      "last_api_attempt_at": "2026-12-01T01:51:24.671802+00:00",
       "next_retry_at": "",
       "failure_count": 0,
       "data_stale_reason": "",
@@ -4572,7 +4564,7 @@
         "Response": "True"
       },
       "omdb_found": true,
-      "data_status": "fresh",
+      "data_status": "cached",
       "data_fetched_at": "2026-11-30T08:03:34.625446+00:00",
       "cache_updated_at": "2026-11-30T08:03:34.625446+00:00",
       "last_api_attempt_at": "2026-11-30T08:03:34.625446+00:00",
@@ -4672,7 +4664,7 @@
         "Response": "True"
       },
       "omdb_found": true,
-      "data_status": "fresh",
+      "data_status": "cached",
       "data_fetched_at": "2026-11-30T08:03:34.690134+00:00",
       "cache_updated_at": "2026-11-30T08:03:34.690134+00:00",
       "last_api_attempt_at": "2026-11-30T08:03:34.690134+00:00",
@@ -4784,7 +4776,7 @@
         "Response": "True"
       },
       "omdb_found": true,
-      "data_status": "fresh",
+      "data_status": "cached",
       "data_fetched_at": "2026-11-30T08:03:34.762521+00:00",
       "cache_updated_at": "2026-11-30T08:03:34.762521+00:00",
       "last_api_attempt_at": "2026-11-30T08:03:34.762521+00:00",
@@ -4894,7 +4886,7 @@
         "Response": "True"
       },
       "omdb_found": true,
-      "data_status": "fresh",
+      "data_status": "cached",
       "data_fetched_at": "2026-11-30T08:03:34.825284+00:00",
       "cache_updated_at": "2026-11-30T08:03:34.825284+00:00",
       "last_api_attempt_at": "2026-11-30T08:03:34.825284+00:00",
@@ -5004,7 +4996,7 @@
         "Response": "True"
       },
       "omdb_found": true,
-      "data_status": "fresh",
+      "data_status": "cached",
       "data_fetched_at": "2026-11-30T08:03:34.884790+00:00",
       "cache_updated_at": "2026-11-30T08:03:34.884790+00:00",
       "last_api_attempt_at": "2026-11-30T08:03:34.884790+00:00",
@@ -5103,7 +5095,7 @@
         "Response": "True"
       },
       "omdb_found": true,
-      "data_status": "fresh",
+      "data_status": "cached",
       "data_fetched_at": "2026-11-30T08:03:34.945994+00:00",
       "cache_updated_at": "2026-11-30T08:03:34.945994+00:00",
       "last_api_attempt_at": "2026-11-30T08:03:34.945994+00:00",
@@ -5215,7 +5207,7 @@
         "Response": "True"
       },
       "omdb_found": true,
-      "data_status": "fresh",
+      "data_status": "cached",
       "data_fetched_at": "2026-11-30T08:03:35.006483+00:00",
       "cache_updated_at": "2026-11-30T08:03:35.006483+00:00",
       "last_api_attempt_at": "2026-11-30T08:03:35.006483+00:00",
@@ -5325,7 +5317,7 @@
         "Response": "True"
       },
       "omdb_found": true,
-      "data_status": "fresh",
+      "data_status": "cached",
       "data_fetched_at": "2026-11-30T08:03:35.070975+00:00",
       "cache_updated_at": "2026-11-30T08:03:35.070975+00:00",
       "last_api_attempt_at": "2026-11-30T08:03:35.070975+00:00",
@@ -5424,7 +5416,7 @@
         "Response": "True"
       },
       "omdb_found": true,
-      "data_status": "fresh",
+      "data_status": "cached",
       "data_fetched_at": "2026-11-30T08:03:35.138817+00:00",
       "cache_updated_at": "2026-11-30T08:03:35.138817+00:00",
       "last_api_attempt_at": "2026-11-30T08:03:35.138817+00:00",
