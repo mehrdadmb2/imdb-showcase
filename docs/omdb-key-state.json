@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T18:36:31.021421+00:00",
+  "updated_at": "2026-12-02T10:45:49.537309+00:00",
   "keys": {
     "85c6a9535c01": {
       "label": "key-1",
@@ -9,13 +9,13 @@
       "total_success": 925,
       "total_not_found": 0,
       "total_errors": 5,
-      "last_status": "active",
+      "last_status": "not_tested",
       "last_error": "Error getting data.",
-      "daily_date": "2026-12-01",
-      "daily_requests": 2,
-      "daily_success": 2,
+      "daily_date": "2026-12-02",
+      "daily_requests": 0,
+      "daily_success": 0,
       "daily_errors": 0,
-      "last_seen_at": "2026-12-01T18:36:31.021405+00:00"
+      "last_seen_at": "2026-12-02T10:45:49.537282+00:00"
     },
     "409c1abd8842": {
       "label": "key-2",
@@ -24,13 +24,13 @@
       "total_success": 910,
       "total_not_found": 0,
       "total_errors": 1,
-      "last_status": "active",
+      "last_status": "not_tested",
       "last_error": "Incorrect IMDb ID.",
-      "daily_date": "2026-12-01",
-      "daily_requests": 2,
-      "daily_success": 2,
+      "daily_date": "2026-12-02",
+      "daily_requests": 0,
+      "daily_success": 0,
       "daily_errors": 0,
-      "last_seen_at": "2026-12-01T18:36:31.021412+00:00"
+      "last_seen_at": "2026-12-02T10:45:49.537294+00:00"
     },
     "b9708d2c4dbb": {
       "label": "key-3",
@@ -39,13 +39,13 @@
       "total_success": 907,
       "total_not_found": 0,
       "total_errors": 0,
-      "last_status": "active",
+      "last_status": "not_tested",
       "last_error": "",
-      "daily_date": "2026-12-01",
-      "daily_requests": 2,
-      "daily_success": 2,
+      "daily_date": "2026-12-02",
+      "daily_requests": 0,
+      "daily_success": 0,
       "daily_errors": 0,
-      "last_seen_at": "2026-12-01T18:36:31.021416+00:00"
+      "last_seen_at": "2026-12-02T10:45:49.537300+00:00"
     },
     "2caed1031b1c": {
       "label": "key-4",
@@ -56,11 +56,11 @@
       "total_errors": 0,
       "last_status": "not_tested",
       "last_error": "",
-      "daily_date": "2026-12-01",
-      "daily_requests": 1,
-      "daily_success": 1,
+      "daily_date": "2026-12-02",
+      "daily_requests": 0,
+      "daily_success": 0,
       "daily_errors": 0,
-      "last_seen_at": "2026-12-01T18:36:31.021419+00:00"
+      "last_seen_at": "2026-12-02T10:45:49.537305+00:00"
     }
   }
 }
