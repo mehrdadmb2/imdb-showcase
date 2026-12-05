@@ -1,17 +1,17 @@
 {
   "schema_version": 6,
-  "last_manual_update": "2026-12-04T13:26:01.440573+00:00",
+  "last_manual_update": "2026-12-05T07:35:14.661956+00:00",
   "data_meta": {
     "source_records": 1830,
-    "cache_reused": 1830,
-    "api_attempts": 0,
-    "omdb_success": 0,
+    "cache_reused": 1825,
+    "api_attempts": 5,
+    "omdb_success": 5,
     "omdb_not_found": 0,
     "omdb_errors": 0,
     "stale_preserved": 0,
     "partial_records": 0,
     "records_missing_enrichment": 0,
-    "records_due_monthly_refresh": 0,
+    "records_due_monthly_refresh": 5,
     "records_deferred_retry": 0,
     "poster_reused": 1678,
     "poster_attempts": 95,
@@ -34,9 +34,9 @@
       {
         "label": "key-1",
         "fingerprint": "85c6a9535c01",
-        "status": "not_tested",
-        "requests_this_run": 0,
-        "success_this_run": 0,
+        "status": "active",
+        "requests_this_run": 2,
+        "success_this_run": 2,
         "not_found_this_run": 0,
         "errors_this_run": 0,
         "last_error": ""
@@ -44,9 +44,9 @@
       {
         "label": "key-2",
         "fingerprint": "409c1abd8842",
-        "status": "not_tested",
-        "requests_this_run": 0,
-        "success_this_run": 0,
+        "status": "active",
+        "requests_this_run": 1,
+        "success_this_run": 1,
         "not_found_this_run": 0,
         "errors_this_run": 0,
         "last_error": ""
@@ -54,9 +54,9 @@
       {
         "label": "key-3",
         "fingerprint": "b9708d2c4dbb",
-        "status": "not_tested",
-        "requests_this_run": 0,
-        "success_this_run": 0,
+        "status": "active",
+        "requests_this_run": 1,
+        "success_this_run": 1,
         "not_found_this_run": 0,
         "errors_this_run": 0,
         "last_error": ""
@@ -64,9 +64,9 @@
       {
         "label": "key-4",
         "fingerprint": "2caed1031b1c",
-        "status": "not_tested",
-        "requests_this_run": 0,
-        "success_this_run": 0,
+        "status": "active",
+        "requests_this_run": 1,
+        "success_this_run": 1,
         "not_found_this_run": 0,
         "errors_this_run": 0,
         "last_error": ""
@@ -4322,10 +4322,10 @@
         "Response": "True"
       },
       "omdb_found": true,
-      "data_status": "cached",
-      "data_fetched_at": "2026-11-04T19:42:05.991672+00:00",
-      "cache_updated_at": "2026-11-04T19:42:05.991672+00:00",
-      "last_api_attempt_at": "2026-11-04T19:42:05.991672+00:00",
+      "data_status": "fresh",
+      "data_fetched_at": "2026-12-05T07:34:42.505430+00:00",
+      "cache_updated_at": "2026-12-05T07:34:42.505430+00:00",
+      "last_api_attempt_at": "2026-12-05T07:34:42.505430+00:00",
       "next_retry_at": "",
       "failure_count": 0,
       "data_stale_reason": "",
@@ -4423,10 +4423,10 @@
         "Response": "True"
       },
       "omdb_found": true,
-      "data_status": "cached",
-      "data_fetched_at": "2026-11-04T19:42:06.067042+00:00",
-      "cache_updated_at": "2026-11-04T19:42:06.067042+00:00",
-      "last_api_attempt_at": "2026-11-04T19:42:06.067042+00:00",
+      "data_status": "fresh",
+      "data_fetched_at": "2026-12-05T07:34:42.565721+00:00",
+      "cache_updated_at": "2026-12-05T07:34:42.565721+00:00",
+      "last_api_attempt_at": "2026-12-05T07:34:42.565721+00:00",
       "next_retry_at": "",
       "failure_count": 0,
       "data_stale_reason": "",
@@ -4524,10 +4524,10 @@
         "Response": "True"
       },
       "omdb_found": true,
-      "data_status": "cached",
-      "data_fetched_at": "2026-11-04T19:42:06.138993+00:00",
-      "cache_updated_at": "2026-11-04T19:42:06.138993+00:00",
-      "last_api_attempt_at": "2026-11-04T19:42:06.138993+00:00",
+      "data_status": "fresh",
+      "data_fetched_at": "2026-12-05T07:34:42.627510+00:00",
+      "cache_updated_at": "2026-12-05T07:34:42.627510+00:00",
+      "last_api_attempt_at": "2026-12-05T07:34:42.627510+00:00",
       "next_retry_at": "",
       "failure_count": 0,
       "data_stale_reason": "",
@@ -4586,10 +4586,6 @@
           "Value": "6.6/10"
         },
         {
-          "Source": "Rotten Tomatoes",
-          "Value": "64%"
-        },
-        {
           "Source": "Metacritic",
           "Value": "54/100"
         }
@@ -4622,10 +4618,6 @@
             "Value": "6.6/10"
           },
           {
-            "Source": "Rotten Tomatoes",
-            "Value": "64%"
-          },
-          {
             "Source": "Metacritic",
             "Value": "54/100"
           }
@@ -4642,10 +4634,10 @@
         "Response": "True"
       },
       "omdb_found": true,
-      "data_status": "cached",
-      "data_fetched_at": "2026-11-04T19:42:06.218238+00:00",
-      "cache_updated_at": "2026-11-04T19:42:06.218238+00:00",
-      "last_api_attempt_at": "2026-11-04T19:42:06.218238+00:00",
+      "data_status": "fresh",
+      "data_fetched_at": "2026-12-05T07:34:42.688262+00:00",
+      "cache_updated_at": "2026-12-05T07:34:42.688262+00:00",
+      "last_api_attempt_at": "2026-12-05T07:34:42.688262+00:00",
       "next_retry_at": "",
       "failure_count": 0,
       "data_stale_reason": "",
@@ -4693,19 +4685,15 @@
       "writer": "Samy Burch, James Gunn, Jeremy Slater",
       "country": "United States",
       "language": "English",
-      "awards": "1 win total",
-      "box_office": "$38,375,357",
+      "awards": "1 win & 3 nominations total",
+      "box_office": "$60,101,763",
       "production": "",
       "website": "",
       "metascore": "77",
       "ratings": [
         {
           "Source": "Internet Movie Database",
-          "Value": "7.6/10"
-        },
-        {
-          "Source": "Rotten Tomatoes",
-          "Value": "96%"
+          "Value": "7.3/10"
         },
         {
           "Source": "Metacritic",
@@ -4732,16 +4720,12 @@
         "Plot": "After all of the products made by ACME Corporation backfire on Wile E. Coyote, in his pursuit of the Road Runner, he hires an equally-unlucky human attorney to sue the company. When Wile E.'s lawyer finds out that his former law firm's intimidating boss is ACME's CEO, he teams up with Wile E. to win the court case against him.",
         "Language": "English",
         "Country": "United States",
-        "Awards": "1 win total",
+        "Awards": "1 win & 3 nominations total",
         "Poster": "https://m.media-amazon.com/images/M/MV5BMDg5NDFkNTctZWE2ZC00MDYzLThlYjItZTljZDY3NTcwNjA3XkEyXkFqcGc@._V1_QL75_UX380_CR0,0,380,562_.jpg",
         "Ratings": [
           {
             "Source": "Internet Movie Database",
-            "Value": "7.6/10"
-          },
-          {
-            "Source": "Rotten Tomatoes",
-            "Value": "96%"
+            "Value": "7.3/10"
           },
           {
             "Source": "Metacritic",
@@ -4749,21 +4733,21 @@
           }
         ],
         "Metascore": "77",
-        "imdbRating": "7.6",
-        "imdbVotes": "18,537",
+        "imdbRating": "7.3",
+        "imdbVotes": "52,320",
         "imdbID": "tt1756855",
         "Type": "movie",
         "DVD": "N/A",
-        "BoxOffice": "$38,375,357",
+        "BoxOffice": "$60,101,763",
         "Production": "N/A",
         "Website": "N/A",
         "Response": "True"
       },
       "omdb_found": true,
-      "data_status": "cached",
-      "data_fetched_at": "2026-11-04T19:42:06.291151+00:00",
-      "cache_updated_at": "2026-11-04T19:42:06.291151+00:00",
-      "last_api_attempt_at": "2026-11-04T19:42:06.291151+00:00",
+      "data_status": "fresh",
+      "data_fetched_at": "2026-12-05T07:34:42.748341+00:00",
+      "cache_updated_at": "2026-12-05T07:34:42.748341+00:00",
+      "last_api_attempt_at": "2026-12-05T07:34:42.748341+00:00",
       "next_retry_at": "",
       "failure_count": 0,
       "data_stale_reason": "",
