@@ -1,17 +1,17 @@
 {
   "schema_version": 6,
-  "last_manual_update": "2026-12-08T23:30:00.025854+00:00",
+  "last_manual_update": "2026-12-09T11:09:14.826089+00:00",
   "data_meta": {
     "source_records": 1830,
-    "cache_reused": 1828,
-    "api_attempts": 2,
-    "omdb_success": 2,
+    "cache_reused": 1829,
+    "api_attempts": 1,
+    "omdb_success": 1,
     "omdb_not_found": 0,
     "omdb_errors": 0,
     "stale_preserved": 0,
     "partial_records": 0,
     "records_missing_enrichment": 0,
-    "records_due_monthly_refresh": 2,
+    "records_due_monthly_refresh": 1,
     "records_deferred_retry": 0,
     "poster_reused": 1678,
     "poster_attempts": 95,
@@ -44,9 +44,9 @@
       {
         "label": "key-2",
         "fingerprint": "409c1abd8842",
-        "status": "active",
-        "requests_this_run": 1,
-        "success_this_run": 1,
+        "status": "not_tested",
+        "requests_this_run": 0,
+        "success_this_run": 0,
         "not_found_this_run": 0,
         "errors_this_run": 0,
         "last_error": ""
@@ -3927,21 +3927,25 @@
         "Directors": "Jacob Chase"
       },
       "poster": "https://m.media-amazon.com/images/M/MV5BMTY4YjM1OGItMDlmMi00OTU1LWEzM2MtZGMyZTQ1NzhiM2VhXkEyXkFqcGc@._V1_QL75_UX380_CR0,4,380,562_.jpg",
-      "plot": "Gemma, a young mother raising her daughter in the house she grew up in, discovers she can travel into The Further, where she possesses an ability to bring what lives there back to the real world.",
+      "plot": "Gemma, a young mother raising her daughter in the house she grew up in, discovers she can travel into The Further, the purgatorial realm of lost souls at the heart of the Insidious universe. When something evil comes after her, Gemma discovers an ability that changes everything: she doesn't just enter The Further, she can bring what lives there back to the real world. Once the demons realize her power, our world becomes their playground.",
       "rated": "PG-13",
       "actors": "Amelia Eve, Island Austin, Lin Shaye",
       "writer": "Jacob Chase, David Leslie Johnson-McGoldrick, Leigh Whannell",
       "country": "Australia, United States",
       "language": "English",
       "awards": "",
-      "box_office": "$55,689,759",
+      "box_office": "$66,116,208",
       "production": "",
       "website": "",
       "metascore": "47",
       "ratings": [
         {
           "Source": "Internet Movie Database",
-          "Value": "6.2/10"
+          "Value": "6.0/10"
+        },
+        {
+          "Source": "Rotten Tomatoes",
+          "Value": "56%"
         },
         {
           "Source": "Metacritic",
@@ -3965,7 +3969,7 @@
         "Director": "Jacob Chase",
         "Writer": "Jacob Chase, David Leslie Johnson-McGoldrick, Leigh Whannell",
         "Actors": "Amelia Eve, Island Austin, Lin Shaye",
-        "Plot": "Gemma, a young mother raising her daughter in the house she grew up in, discovers she can travel into The Further, where she possesses an ability to bring what lives there back to the real world.",
+        "Plot": "Gemma, a young mother raising her daughter in the house she grew up in, discovers she can travel into The Further, the purgatorial realm of lost souls at the heart of the Insidious universe. When something evil comes after her, Gemma discovers an ability that changes everything: she doesn't just enter The Further, she can bring what lives there back to the real world. Once the demons realize her power, our world becomes their playground.",
         "Language": "English",
         "Country": "Australia, United States",
         "Awards": "N/A",
@@ -3973,7 +3977,11 @@
         "Ratings": [
           {
             "Source": "Internet Movie Database",
-            "Value": "6.2/10"
+            "Value": "6.0/10"
+          },
+          {
+            "Source": "Rotten Tomatoes",
+            "Value": "56%"
           },
           {
             "Source": "Metacritic",
@@ -3981,21 +3989,21 @@
           }
         ],
         "Metascore": "47",
-        "imdbRating": "6.2",
-        "imdbVotes": "13,228",
+        "imdbRating": "6.0",
+        "imdbVotes": "31,691",
         "imdbID": "tt32393988",
         "Type": "movie",
         "DVD": "N/A",
-        "BoxOffice": "$55,689,759",
+        "BoxOffice": "$66,116,208",
         "Production": "N/A",
         "Website": "N/A",
         "Response": "True"
       },
       "omdb_found": true,
-      "data_status": "cached",
-      "data_fetched_at": "2026-11-09T06:13:09.645066+00:00",
-      "cache_updated_at": "2026-11-09T06:13:09.645066+00:00",
-      "last_api_attempt_at": "2026-11-09T06:13:09.645066+00:00",
+      "data_status": "fresh",
+      "data_fetched_at": "2026-12-09T11:08:34.242231+00:00",
+      "cache_updated_at": "2026-12-09T11:08:34.242231+00:00",
+      "last_api_attempt_at": "2026-12-09T11:08:34.242231+00:00",
       "next_retry_at": "",
       "failure_count": 0,
       "data_stale_reason": "",
@@ -4110,7 +4118,7 @@
         "Response": "True"
       },
       "omdb_found": true,
-      "data_status": "fresh",
+      "data_status": "cached",
       "data_fetched_at": "2026-12-08T23:29:26.844533+00:00",
       "cache_updated_at": "2026-12-08T23:29:26.844533+00:00",
       "last_api_attempt_at": "2026-12-08T23:29:26.844533+00:00",
@@ -4211,7 +4219,7 @@
         "Response": "True"
       },
       "omdb_found": true,
-      "data_status": "fresh",
+      "data_status": "cached",
       "data_fetched_at": "2026-12-08T23:29:26.917579+00:00",
       "cache_updated_at": "2026-12-08T23:29:26.917579+00:00",
       "last_api_attempt_at": "2026-12-08T23:29:26.917579+00:00",
