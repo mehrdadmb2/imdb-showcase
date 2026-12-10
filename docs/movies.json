@@ -1,17 +1,17 @@
 {
   "schema_version": 6,
-  "last_manual_update": "2026-12-09T11:09:14.826089+00:00",
+  "last_manual_update": "2026-12-10T02:55:58.768058+00:00",
   "data_meta": {
     "source_records": 1830,
-    "cache_reused": 1829,
-    "api_attempts": 1,
-    "omdb_success": 1,
+    "cache_reused": 1828,
+    "api_attempts": 2,
+    "omdb_success": 2,
     "omdb_not_found": 0,
     "omdb_errors": 0,
     "stale_preserved": 0,
     "partial_records": 0,
     "records_missing_enrichment": 0,
-    "records_due_monthly_refresh": 1,
+    "records_due_monthly_refresh": 2,
     "records_deferred_retry": 0,
     "poster_reused": 1678,
     "poster_attempts": 95,
@@ -44,9 +44,9 @@
       {
         "label": "key-2",
         "fingerprint": "409c1abd8842",
-        "status": "not_tested",
-        "requests_this_run": 0,
-        "success_this_run": 0,
+        "status": "active",
+        "requests_this_run": 1,
+        "success_this_run": 1,
         "not_found_this_run": 0,
         "errors_this_run": 0,
         "last_error": ""
@@ -1068,21 +1068,29 @@
         "Directors": "David Ayer"
       },
       "poster": "https://m.media-amazon.com/images/M/MV5BMDVlMTRhMjgtMjdmZi00NjJhLWExMmYtODExNWJkZGZjNjdhXkEyXkFqcGc@._V1_QL75_UX380_CR0,0,380,562_.jpg",
-      "plot": "After a harrowing plane crash, a Special Forces officer and his combat dog find themselves stranded deep in the Alaskan wilderness. Together, they are forced into a brutal fight for survival against the elements.",
+      "plot": "After a harrowing plane crash, Special Forces veteran James Belmont and his combat dog, Odin, find themselves stranded deep in the Alaskan wilderness. Together, they are forced into a brutal fight for survival against the elements.",
       "rated": "PG-13",
       "actors": "Brad Pitt, J.K. Simmons, Anna Lambe",
       "writer": "Cameron Alexander",
-      "country": "United States",
+      "country": "United States, New Zealand, Canada",
       "language": "English",
-      "awards": "",
-      "box_office": "",
+      "awards": "1 nomination total",
+      "box_office": "$67,176,594",
       "production": "",
       "website": "",
-      "metascore": "",
+      "metascore": "66",
       "ratings": [
         {
           "Source": "Internet Movie Database",
-          "Value": "7.5/10"
+          "Value": "7.1/10"
+        },
+        {
+          "Source": "Rotten Tomatoes",
+          "Value": "84%"
+        },
+        {
+          "Source": "Metacritic",
+          "Value": "66/100"
         }
       ],
       "series_id": "",
@@ -1102,33 +1110,41 @@
         "Director": "David Ayer",
         "Writer": "Cameron Alexander",
         "Actors": "Brad Pitt, J.K. Simmons, Anna Lambe",
-        "Plot": "After a harrowing plane crash, a Special Forces officer and his combat dog find themselves stranded deep in the Alaskan wilderness. Together, they are forced into a brutal fight for survival against the elements.",
+        "Plot": "After a harrowing plane crash, Special Forces veteran James Belmont and his combat dog, Odin, find themselves stranded deep in the Alaskan wilderness. Together, they are forced into a brutal fight for survival against the elements.",
         "Language": "English",
-        "Country": "United States",
-        "Awards": "N/A",
+        "Country": "United States, New Zealand, Canada",
+        "Awards": "1 nomination total",
         "Poster": "https://m.media-amazon.com/images/M/MV5BMDVlMTRhMjgtMjdmZi00NjJhLWExMmYtODExNWJkZGZjNjdhXkEyXkFqcGc@._V1_QL75_UX380_CR0,0,380,562_.jpg",
         "Ratings": [
           {
             "Source": "Internet Movie Database",
-            "Value": "7.5/10"
+            "Value": "7.1/10"
+          },
+          {
+            "Source": "Rotten Tomatoes",
+            "Value": "84%"
+          },
+          {
+            "Source": "Metacritic",
+            "Value": "66/100"
           }
         ],
-        "Metascore": "N/A",
-        "imdbRating": "7.5",
-        "imdbVotes": "542",
+        "Metascore": "66",
+        "imdbRating": "7.1",
+        "imdbVotes": "44,562",
         "imdbID": "tt7526136",
         "Type": "movie",
         "DVD": "N/A",
-        "BoxOffice": "N/A",
+        "BoxOffice": "$67,176,594",
         "Production": "N/A",
         "Website": "N/A",
         "Response": "True"
       },
       "omdb_found": true,
-      "data_status": "cached",
-      "data_fetched_at": "2026-11-09T18:52:50.062606+00:00",
-      "cache_updated_at": "2026-11-09T18:52:50.062606+00:00",
-      "last_api_attempt_at": "2026-11-09T18:52:50.062606+00:00",
+      "data_status": "fresh",
+      "data_fetched_at": "2026-12-10T02:55:14.802075+00:00",
+      "cache_updated_at": "2026-12-10T02:55:14.802075+00:00",
+      "last_api_attempt_at": "2026-12-10T02:55:14.802075+00:00",
       "next_retry_at": "",
       "failure_count": 0,
       "data_stale_reason": "",
@@ -4000,7 +4016,7 @@
         "Response": "True"
       },
       "omdb_found": true,
-      "data_status": "fresh",
+      "data_status": "cached",
       "data_fetched_at": "2026-12-09T11:08:34.242231+00:00",
       "cache_updated_at": "2026-12-09T11:08:34.242231+00:00",
       "last_api_attempt_at": "2026-12-09T11:08:34.242231+00:00",
@@ -12178,15 +12194,15 @@
         "Release Date": "2026-08-27",
         "Directors": ""
       },
-      "data_status": "cached",
+      "data_status": "fresh",
       "data_stale_reason": "",
-      "last_api_attempt_at": "2026-11-09T18:52:52.730746+00:00",
+      "last_api_attempt_at": "2026-12-10T02:55:17.515977+00:00",
       "failure_count": 0,
       "next_retry_at": "",
       "poster_local": "posters/tt43749709.webp",
       "poster_status": "local",
       "schema_record_version": 2,
-      "cache_updated_at": "2026-11-09T18:52:52.730746+00:00",
+      "cache_updated_at": "2026-12-10T02:55:17.515977+00:00",
       "poster_last_attempt_at": "2026-10-10T17:18:50.562919+00:00",
       "country": "United States",
       "language": "English, Spanish",
@@ -12240,7 +12256,7 @@
         "Website": "N/A",
         "Response": "True"
       },
-      "data_fetched_at": "2026-11-09T18:52:52.730746+00:00",
+      "data_fetched_at": "2026-12-10T02:55:17.515977+00:00",
       "poster_remote": "https://m.media-amazon.com/images/M/MV5BYjg0ZTExNWMtNjk4Ni00YmYxLWE0YjItODdjY2ZjNWM5ZDkzXkEyXkFqcGc@._V1_QL75_UY562_CR35,0,380,562_.jpg"
     },
     {
