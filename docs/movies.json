@@ -1,17 +1,17 @@
 {
   "schema_version": 6,
-  "last_manual_update": "2026-12-10T02:55:58.768058+00:00",
+  "last_manual_update": "2026-12-11T05:48:40.369496+00:00",
   "data_meta": {
     "source_records": 1830,
-    "cache_reused": 1828,
-    "api_attempts": 2,
-    "omdb_success": 2,
+    "cache_reused": 1830,
+    "api_attempts": 0,
+    "omdb_success": 0,
     "omdb_not_found": 0,
     "omdb_errors": 0,
     "stale_preserved": 0,
     "partial_records": 0,
     "records_missing_enrichment": 0,
-    "records_due_monthly_refresh": 2,
+    "records_due_monthly_refresh": 0,
     "records_deferred_retry": 0,
     "poster_reused": 1678,
     "poster_attempts": 95,
@@ -34,9 +34,9 @@
       {
         "label": "key-1",
         "fingerprint": "85c6a9535c01",
-        "status": "active",
-        "requests_this_run": 1,
-        "success_this_run": 1,
+        "status": "not_tested",
+        "requests_this_run": 0,
+        "success_this_run": 0,
         "not_found_this_run": 0,
         "errors_this_run": 0,
         "last_error": ""
@@ -44,9 +44,9 @@
       {
         "label": "key-2",
         "fingerprint": "409c1abd8842",
-        "status": "active",
-        "requests_this_run": 1,
-        "success_this_run": 1,
+        "status": "not_tested",
+        "requests_this_run": 0,
+        "success_this_run": 0,
         "not_found_this_run": 0,
         "errors_this_run": 0,
         "last_error": ""
@@ -1141,7 +1141,7 @@
         "Response": "True"
       },
       "omdb_found": true,
-      "data_status": "fresh",
+      "data_status": "cached",
       "data_fetched_at": "2026-12-10T02:55:14.802075+00:00",
       "cache_updated_at": "2026-12-10T02:55:14.802075+00:00",
       "last_api_attempt_at": "2026-12-10T02:55:14.802075+00:00",
@@ -12194,7 +12194,7 @@
         "Release Date": "2026-08-27",
         "Directors": ""
       },
-      "data_status": "fresh",
+      "data_status": "cached",
       "data_stale_reason": "",
       "last_api_attempt_at": "2026-12-10T02:55:17.515977+00:00",
       "failure_count": 0,
