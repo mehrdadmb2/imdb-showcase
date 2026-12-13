@@ -1,6 +1,6 @@
 {
   "schema_version": 6,
-  "last_manual_update": "2026-12-12T05:48:01.026612+00:00",
+  "last_manual_update": "2026-12-13T04:19:56.278946+00:00",
   "data_meta": {
     "source_records": 1835,
     "cache_reused": 1835,
@@ -14,9 +14,9 @@
     "records_due_monthly_refresh": 0,
     "records_deferred_retry": 0,
     "poster_reused": 1678,
-    "poster_attempts": 95,
+    "poster_attempts": 96,
     "posters_downloaded": 0,
-    "posters_missing": 202,
+    "posters_missing": 203,
     "imdb_poster_fallback_attempts": 11,
     "output_records": 1835,
     "omdb_key_count": 4,

@@ -2,11 +2,11 @@
   "schema_version": 2,
   "status": "degraded",
   "message": "IMDb Showcase pipeline diagnostics",
-  "generated_at": "2026-12-12T05:48:01.026612+00:00",
+  "generated_at": "2026-12-13T04:19:56.278946+00:00",
   "run": {
-    "started_at": "2026-12-12T05:47:18.572981+00:00",
-    "finished_at": "2026-12-12T05:48:01.026612+00:00",
-    "duration_seconds": 42.56,
+    "started_at": "2026-12-13T04:19:14.191349+00:00",
+    "finished_at": "2026-12-13T04:19:56.278946+00:00",
+    "duration_seconds": 42.16,
     "mode": "update",
     "keys_detected": 4,
     "counts": {
@@ -20,8 +20,8 @@
       "partial_records": 0,
       "posters_reused": 1728,
       "posters_downloaded": 0,
-      "posters_missing": 202,
-      "poster_attempts": 95,
+      "posters_missing": 203,
+      "poster_attempts": 96,
       "records_due_monthly_refresh": 0,
       "records_missing_enrichment": 0,
       "records_in_retry_cooldown": 0
