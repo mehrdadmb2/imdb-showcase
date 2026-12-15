@@ -1,17 +1,17 @@
 {
   "schema_version": 6,
-  "last_manual_update": "2026-12-14T03:44:25.485462+00:00",
+  "last_manual_update": "2026-12-15T10:00:27.334431+00:00",
   "data_meta": {
     "source_records": 1835,
-    "cache_reused": 1835,
-    "api_attempts": 0,
-    "omdb_success": 0,
+    "cache_reused": 1834,
+    "api_attempts": 1,
+    "omdb_success": 1,
     "omdb_not_found": 0,
     "omdb_errors": 0,
     "stale_preserved": 0,
     "partial_records": 0,
     "records_missing_enrichment": 0,
-    "records_due_monthly_refresh": 0,
+    "records_due_monthly_refresh": 1,
     "records_deferred_retry": 0,
     "poster_reused": 1678,
     "poster_attempts": 96,
@@ -34,9 +34,9 @@
       {
         "label": "key-1",
         "fingerprint": "85c6a9535c01",
-        "status": "not_tested",
-        "requests_this_run": 0,
-        "success_this_run": 0,
+        "status": "active",
+        "requests_this_run": 1,
+        "success_this_run": 1,
         "not_found_this_run": 0,
         "errors_this_run": 0,
         "last_error": ""
@@ -1491,7 +1491,12 @@
       "production": "",
       "website": "",
       "metascore": "",
-      "ratings": [],
+      "ratings": [
+        {
+          "Source": "Rotten Tomatoes",
+          "Value": "19%"
+        }
+      ],
       "series_id": "",
       "series_title": "",
       "season_number": 0,
@@ -1514,7 +1519,12 @@
         "Country": "Ireland, United States",
         "Awards": "N/A",
         "Poster": "https://m.media-amazon.com/images/M/MV5BNWU2MzZlNmItYzVmYi00Y2Y4LWI4NTktNTg3NDE0MGE5NGRkXkEyXkFqcGc@._V1_QL75_UY562_CR35,0,380,562_.jpg",
-        "Ratings": [],
+        "Ratings": [
+          {
+            "Source": "Rotten Tomatoes",
+            "Value": "19%"
+          }
+        ],
         "Metascore": "N/A",
         "imdbRating": "N/A",
         "imdbVotes": "N/A",
@@ -1527,10 +1537,10 @@
         "Response": "True"
       },
       "omdb_found": true,
-      "data_status": "cached",
-      "data_fetched_at": "2026-11-14T19:34:20.165780+00:00",
-      "cache_updated_at": "2026-11-14T19:34:20.165780+00:00",
-      "last_api_attempt_at": "2026-11-14T19:34:20.165780+00:00",
+      "data_status": "fresh",
+      "data_fetched_at": "2026-12-15T09:59:50.266626+00:00",
+      "cache_updated_at": "2026-12-15T09:59:50.266626+00:00",
+      "last_api_attempt_at": "2026-12-15T09:59:50.266626+00:00",
       "next_retry_at": "",
       "failure_count": 0,
       "data_stale_reason": "",
