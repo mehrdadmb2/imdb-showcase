@@ -1,17 +1,17 @@
 {
   "schema_version": 6,
-  "last_manual_update": "2026-12-15T10:00:27.334431+00:00",
+  "last_manual_update": "2026-12-16T05:53:57.672101+00:00",
   "data_meta": {
     "source_records": 1835,
-    "cache_reused": 1834,
-    "api_attempts": 1,
-    "omdb_success": 1,
+    "cache_reused": 1827,
+    "api_attempts": 8,
+    "omdb_success": 8,
     "omdb_not_found": 0,
     "omdb_errors": 0,
     "stale_preserved": 0,
     "partial_records": 0,
     "records_missing_enrichment": 0,
-    "records_due_monthly_refresh": 1,
+    "records_due_monthly_refresh": 8,
     "records_deferred_retry": 0,
     "poster_reused": 1678,
     "poster_attempts": 96,
@@ -35,8 +35,8 @@
         "label": "key-1",
         "fingerprint": "85c6a9535c01",
         "status": "active",
-        "requests_this_run": 1,
-        "success_this_run": 1,
+        "requests_this_run": 2,
+        "success_this_run": 2,
         "not_found_this_run": 0,
         "errors_this_run": 0,
         "last_error": ""
@@ -44,9 +44,9 @@
       {
         "label": "key-2",
         "fingerprint": "409c1abd8842",
-        "status": "not_tested",
-        "requests_this_run": 0,
-        "success_this_run": 0,
+        "status": "active",
+        "requests_this_run": 2,
+        "success_this_run": 2,
         "not_found_this_run": 0,
         "errors_this_run": 0,
         "last_error": ""
@@ -54,9 +54,9 @@
       {
         "label": "key-3",
         "fingerprint": "b9708d2c4dbb",
-        "status": "not_tested",
-        "requests_this_run": 0,
-        "success_this_run": 0,
+        "status": "active",
+        "requests_this_run": 2,
+        "success_this_run": 2,
         "not_found_this_run": 0,
         "errors_this_run": 0,
         "last_error": ""
@@ -64,9 +64,9 @@
       {
         "label": "key-4",
         "fingerprint": "2caed1031b1c",
-        "status": "not_tested",
-        "requests_this_run": 0,
-        "success_this_run": 0,
+        "status": "active",
+        "requests_this_run": 2,
+        "success_this_run": 2,
         "not_found_this_run": 0,
         "errors_this_run": 0,
         "last_error": ""
@@ -1537,7 +1537,7 @@
         "Response": "True"
       },
       "omdb_found": true,
-      "data_status": "fresh",
+      "data_status": "cached",
       "data_fetched_at": "2026-12-15T09:59:50.266626+00:00",
       "cache_updated_at": "2026-12-15T09:59:50.266626+00:00",
       "last_api_attempt_at": "2026-12-15T09:59:50.266626+00:00",
@@ -3581,7 +3581,7 @@
         },
         {
           "Source": "Rotten Tomatoes",
-          "Value": "52%"
+          "Value": "53%"
         },
         {
           "Source": "Metacritic",
@@ -3617,7 +3617,7 @@
           },
           {
             "Source": "Rotten Tomatoes",
-            "Value": "52%"
+            "Value": "53%"
           },
           {
             "Source": "Metacritic",
@@ -3636,10 +3636,10 @@
         "Response": "True"
       },
       "omdb_found": true,
-      "data_status": "cached",
-      "data_fetched_at": "2026-11-15T18:46:42.810047+00:00",
-      "cache_updated_at": "2026-11-15T18:46:42.810047+00:00",
-      "last_api_attempt_at": "2026-11-15T18:46:42.810047+00:00",
+      "data_status": "fresh",
+      "data_fetched_at": "2026-12-16T05:53:16.179431+00:00",
+      "cache_updated_at": "2026-12-16T05:53:16.179431+00:00",
+      "last_api_attempt_at": "2026-12-16T05:53:16.179431+00:00",
       "next_retry_at": "",
       "failure_count": 0,
       "data_stale_reason": "",
@@ -3754,10 +3754,10 @@
         "Response": "True"
       },
       "omdb_found": true,
-      "data_status": "cached",
-      "data_fetched_at": "2026-11-15T18:46:42.877782+00:00",
-      "cache_updated_at": "2026-11-15T18:46:42.877782+00:00",
-      "last_api_attempt_at": "2026-11-15T18:46:42.877782+00:00",
+      "data_status": "fresh",
+      "data_fetched_at": "2026-12-16T05:53:16.268146+00:00",
+      "cache_updated_at": "2026-12-16T05:53:16.268146+00:00",
+      "last_api_attempt_at": "2026-12-16T05:53:16.268146+00:00",
       "next_retry_at": "",
       "failure_count": 0,
       "data_stale_reason": "",
@@ -3816,6 +3816,10 @@
           "Value": "6.5/10"
         },
         {
+          "Source": "Rotten Tomatoes",
+          "Value": "85%"
+        },
+        {
           "Source": "Metacritic",
           "Value": "73/100"
         }
@@ -3848,6 +3852,10 @@
             "Value": "6.5/10"
           },
           {
+            "Source": "Rotten Tomatoes",
+            "Value": "85%"
+          },
+          {
             "Source": "Metacritic",
             "Value": "73/100"
           }
@@ -3864,10 +3872,10 @@
         "Response": "True"
       },
       "omdb_found": true,
-      "data_status": "cached",
-      "data_fetched_at": "2026-11-15T18:46:42.924922+00:00",
-      "cache_updated_at": "2026-11-15T18:46:42.924922+00:00",
-      "last_api_attempt_at": "2026-11-15T18:46:42.924922+00:00",
+      "data_status": "fresh",
+      "data_fetched_at": "2026-12-16T05:53:16.348619+00:00",
+      "cache_updated_at": "2026-12-16T05:53:16.348619+00:00",
+      "last_api_attempt_at": "2026-12-16T05:53:16.348619+00:00",
       "next_retry_at": "",
       "failure_count": 0,
       "data_stale_reason": "",
@@ -3982,10 +3990,10 @@
         "Response": "True"
       },
       "omdb_found": true,
-      "data_status": "cached",
-      "data_fetched_at": "2026-11-15T18:46:42.972438+00:00",
-      "cache_updated_at": "2026-11-15T18:46:42.972438+00:00",
-      "last_api_attempt_at": "2026-11-15T18:46:42.972438+00:00",
+      "data_status": "fresh",
+      "data_fetched_at": "2026-12-16T05:53:16.436026+00:00",
+      "cache_updated_at": "2026-12-16T05:53:16.436026+00:00",
+      "last_api_attempt_at": "2026-12-16T05:53:16.436026+00:00",
       "next_retry_at": "",
       "failure_count": 0,
       "data_stale_reason": "",
@@ -4100,10 +4108,10 @@
         "Response": "True"
       },
       "omdb_found": true,
-      "data_status": "cached",
-      "data_fetched_at": "2026-11-15T18:46:43.019877+00:00",
-      "cache_updated_at": "2026-11-15T18:46:43.019877+00:00",
-      "last_api_attempt_at": "2026-11-15T18:46:43.019877+00:00",
+      "data_status": "fresh",
+      "data_fetched_at": "2026-12-16T05:53:16.515794+00:00",
+      "cache_updated_at": "2026-12-16T05:53:16.515794+00:00",
+      "last_api_attempt_at": "2026-12-16T05:53:16.515794+00:00",
       "next_retry_at": "",
       "failure_count": 0,
       "data_stale_reason": "",
@@ -4201,10 +4209,10 @@
         "Response": "True"
       },
       "omdb_found": true,
-      "data_status": "cached",
-      "data_fetched_at": "2026-11-15T18:46:43.066084+00:00",
-      "cache_updated_at": "2026-11-15T18:46:43.066084+00:00",
-      "last_api_attempt_at": "2026-11-15T18:46:43.066084+00:00",
+      "data_status": "fresh",
+      "data_fetched_at": "2026-12-16T05:53:16.594732+00:00",
+      "cache_updated_at": "2026-12-16T05:53:16.594732+00:00",
+      "last_api_attempt_at": "2026-12-16T05:53:16.594732+00:00",
       "next_retry_at": "",
       "failure_count": 0,
       "data_stale_reason": "",
@@ -4302,10 +4310,10 @@
         "Response": "True"
       },
       "omdb_found": true,
-      "data_status": "cached",
-      "data_fetched_at": "2026-11-15T18:46:43.113494+00:00",
-      "cache_updated_at": "2026-11-15T18:46:43.113494+00:00",
-      "last_api_attempt_at": "2026-11-15T18:46:43.113494+00:00",
+      "data_status": "fresh",
+      "data_fetched_at": "2026-12-16T05:53:16.673954+00:00",
+      "cache_updated_at": "2026-12-16T05:53:16.673954+00:00",
+      "last_api_attempt_at": "2026-12-16T05:53:16.673954+00:00",
       "next_retry_at": "",
       "failure_count": 0,
       "data_stale_reason": "",
@@ -4364,6 +4372,10 @@
           "Value": "8.0/10"
         },
         {
+          "Source": "Rotten Tomatoes",
+          "Value": "90%"
+        },
+        {
           "Source": "Metacritic",
           "Value": "66/100"
         }
@@ -4396,6 +4408,10 @@
             "Value": "8.0/10"
           },
           {
+            "Source": "Rotten Tomatoes",
+            "Value": "90%"
+          },
+          {
             "Source": "Metacritic",
             "Value": "66/100"
           }
@@ -4412,10 +4428,10 @@
         "Response": "True"
       },
       "omdb_found": true,
-      "data_status": "cached",
-      "data_fetched_at": "2026-11-15T18:46:43.161708+00:00",
-      "cache_updated_at": "2026-11-15T18:46:43.161708+00:00",
-      "last_api_attempt_at": "2026-11-15T18:46:43.161708+00:00",
+      "data_status": "fresh",
+      "data_fetched_at": "2026-12-16T05:53:16.753055+00:00",
+      "cache_updated_at": "2026-12-16T05:53:16.753055+00:00",
+      "last_api_attempt_at": "2026-12-16T05:53:16.753055+00:00",
       "next_retry_at": "",
       "failure_count": 0,
       "data_stale_reason": "",
