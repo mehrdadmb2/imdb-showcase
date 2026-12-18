@@ -1,21 +1,21 @@
 {
   "schema_version": 6,
-  "last_manual_update": "2026-12-17T18:21:14.735607+00:00",
+  "last_manual_update": "2026-12-18T05:10:50.675819+00:00",
   "data_meta": {
     "source_records": 1841,
-    "cache_reused": 1835,
-    "api_attempts": 6,
-    "omdb_success": 6,
+    "cache_reused": 1841,
+    "api_attempts": 0,
+    "omdb_success": 0,
     "omdb_not_found": 0,
     "omdb_errors": 0,
     "stale_preserved": 0,
     "partial_records": 0,
-    "records_missing_enrichment": 6,
+    "records_missing_enrichment": 0,
     "records_due_monthly_refresh": 0,
     "records_deferred_retry": 0,
     "poster_reused": 1678,
-    "poster_attempts": 102,
-    "posters_downloaded": 6,
+    "poster_attempts": 96,
+    "posters_downloaded": 0,
     "posters_missing": 203,
     "imdb_poster_fallback_attempts": 11,
     "output_records": 1841,
@@ -24,7 +24,7 @@
     "cache_ttl_days": 30,
     "shared_dataset": true,
     "local_posters_dir": "docs/posters",
-    "posters_reused": 1728,
+    "posters_reused": 1734,
     "records_in_retry_cooldown": 0,
     "force_refresh": false,
     "incomplete_retry_hours": 24,
@@ -34,9 +34,9 @@
       {
         "label": "key-1",
         "fingerprint": "85c6a9535c01",
-        "status": "active",
-        "requests_this_run": 2,
-        "success_this_run": 2,
+        "status": "not_tested",
+        "requests_this_run": 0,
+        "success_this_run": 0,
         "not_found_this_run": 0,
         "errors_this_run": 0,
         "last_error": ""
@@ -44,9 +44,9 @@
       {
         "label": "key-2",
         "fingerprint": "409c1abd8842",
-        "status": "active",
-        "requests_this_run": 2,
-        "success_this_run": 2,
+        "status": "not_tested",
+        "requests_this_run": 0,
+        "success_this_run": 0,
         "not_found_this_run": 0,
         "errors_this_run": 0,
         "last_error": ""
@@ -54,9 +54,9 @@
       {
         "label": "key-3",
         "fingerprint": "b9708d2c4dbb",
-        "status": "active",
-        "requests_this_run": 1,
-        "success_this_run": 1,
+        "status": "not_tested",
+        "requests_this_run": 0,
+        "success_this_run": 0,
         "not_found_this_run": 0,
         "errors_this_run": 0,
         "last_error": ""
@@ -64,9 +64,9 @@
       {
         "label": "key-4",
         "fingerprint": "2caed1031b1c",
-        "status": "active",
-        "requests_this_run": 1,
-        "success_this_run": 1,
+        "status": "not_tested",
+        "requests_this_run": 0,
+        "success_this_run": 0,
         "not_found_this_run": 0,
         "errors_this_run": 0,
         "last_error": ""
@@ -163,7 +163,7 @@
         "Response": "True"
       },
       "omdb_found": true,
-      "data_status": "fresh",
+      "data_status": "cached",
       "data_fetched_at": "2026-12-17T18:20:33.723438+00:00",
       "cache_updated_at": "2026-12-17T18:20:33.723438+00:00",
       "last_api_attempt_at": "2026-12-17T18:20:33.723438+00:00",
@@ -264,7 +264,7 @@
         "Response": "True"
       },
       "omdb_found": true,
-      "data_status": "fresh",
+      "data_status": "cached",
       "data_fetched_at": "2026-12-17T18:20:34.119321+00:00",
       "cache_updated_at": "2026-12-17T18:20:34.119321+00:00",
       "last_api_attempt_at": "2026-12-17T18:20:34.119321+00:00",
@@ -365,7 +365,7 @@
         "Response": "True"
       },
       "omdb_found": true,
-      "data_status": "fresh",
+      "data_status": "cached",
       "data_fetched_at": "2026-12-17T18:20:34.463331+00:00",
       "cache_updated_at": "2026-12-17T18:20:34.463331+00:00",
       "last_api_attempt_at": "2026-12-17T18:20:34.463331+00:00",
@@ -466,7 +466,7 @@
         "Response": "True"
       },
       "omdb_found": true,
-      "data_status": "fresh",
+      "data_status": "cached",
       "data_fetched_at": "2026-12-17T18:20:34.644138+00:00",
       "cache_updated_at": "2026-12-17T18:20:34.644138+00:00",
       "last_api_attempt_at": "2026-12-17T18:20:34.644138+00:00",
@@ -567,7 +567,7 @@
         "Response": "True"
       },
       "omdb_found": true,
-      "data_status": "fresh",
+      "data_status": "cached",
       "data_fetched_at": "2026-12-17T18:20:34.831805+00:00",
       "cache_updated_at": "2026-12-17T18:20:34.831805+00:00",
       "last_api_attempt_at": "2026-12-17T18:20:34.831805+00:00",
@@ -668,7 +668,7 @@
         "Response": "True"
       },
       "omdb_found": true,
-      "data_status": "fresh",
+      "data_status": "cached",
       "data_fetched_at": "2026-12-17T18:20:35.035187+00:00",
       "cache_updated_at": "2026-12-17T18:20:35.035187+00:00",
       "last_api_attempt_at": "2026-12-17T18:20:35.035187+00:00",
