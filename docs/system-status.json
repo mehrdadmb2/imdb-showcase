@@ -2,11 +2,11 @@
   "schema_version": 2,
   "status": "degraded",
   "message": "IMDb Showcase pipeline diagnostics",
-  "generated_at": "2026-12-25T18:41:09.387103+00:00",
+  "generated_at": "2026-12-26T05:44:00.240179+00:00",
   "run": {
-    "started_at": "2026-12-25T18:40:27.878919+00:00",
-    "finished_at": "2026-12-25T18:41:09.387103+00:00",
-    "duration_seconds": 41.51,
+    "started_at": "2026-12-26T05:43:14.525609+00:00",
+    "finished_at": "2026-12-26T05:44:00.240179+00:00",
+    "duration_seconds": 45.78,
     "mode": "update",
     "keys_detected": 4,
     "counts": {
