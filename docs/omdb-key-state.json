@@ -1,66 +1,66 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T06:07:05.957707+00:00",
+  "updated_at": "2026-12-31T17:22:01.613165+00:00",
   "keys": {
     "85c6a9535c01": {
       "label": "key-1",
       "fingerprint": "85c6a9535c01",
-      "total_requests": 1401,
-      "total_success": 1396,
+      "total_requests": 1403,
+      "total_success": 1398,
       "total_not_found": 0,
       "total_errors": 5,
       "last_status": "active",
       "last_error": "Error getting data.",
       "daily_date": "2026-12-31",
-      "daily_requests": 1,
-      "daily_success": 1,
+      "daily_requests": 3,
+      "daily_success": 3,
       "daily_errors": 0,
-      "last_seen_at": "2026-12-31T06:07:05.957688+00:00"
+      "last_seen_at": "2026-12-31T17:22:01.613137+00:00"
     },
     "409c1abd8842": {
       "label": "key-2",
       "fingerprint": "409c1abd8842",
-      "total_requests": 1372,
-      "total_success": 1371,
+      "total_requests": 1373,
+      "total_success": 1372,
       "total_not_found": 0,
       "total_errors": 1,
       "last_status": "active",
       "last_error": "Incorrect IMDb ID.",
       "daily_date": "2026-12-31",
-      "daily_requests": 1,
-      "daily_success": 1,
+      "daily_requests": 2,
+      "daily_success": 2,
       "daily_errors": 0,
-      "last_seen_at": "2026-12-31T06:07:05.957696+00:00"
+      "last_seen_at": "2026-12-31T17:22:01.613150+00:00"
     },
     "b9708d2c4dbb": {
       "label": "key-3",
       "fingerprint": "b9708d2c4dbb",
-      "total_requests": 1364,
-      "total_success": 1364,
+      "total_requests": 1365,
+      "total_success": 1365,
       "total_not_found": 0,
       "total_errors": 0,
       "last_status": "active",
       "last_error": "",
       "daily_date": "2026-12-31",
-      "daily_requests": 1,
-      "daily_success": 1,
+      "daily_requests": 2,
+      "daily_success": 2,
       "daily_errors": 0,
-      "last_seen_at": "2026-12-31T06:07:05.957701+00:00"
+      "last_seen_at": "2026-12-31T17:22:01.613156+00:00"
     },
     "2caed1031b1c": {
       "label": "key-4",
       "fingerprint": "2caed1031b1c",
-      "total_requests": 1360,
-      "total_success": 1360,
+      "total_requests": 1361,
+      "total_success": 1361,
       "total_not_found": 0,
       "total_errors": 0,
       "last_status": "active",
       "last_error": "",
       "daily_date": "2026-12-31",
-      "daily_requests": 1,
-      "daily_success": 1,
+      "daily_requests": 2,
+      "daily_success": 2,
       "daily_errors": 0,
-      "last_seen_at": "2026-12-31T06:07:05.957705+00:00"
+      "last_seen_at": "2026-12-31T17:22:01.613161+00:00"
     }
   }
 }
