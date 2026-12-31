@@ -1,17 +1,17 @@
 {
   "schema_version": 6,
-  "last_manual_update": "2026-12-30T19:27:03.434982+00:00",
+  "last_manual_update": "2026-12-31T06:07:05.957470+00:00",
   "data_meta": {
     "source_records": 1848,
-    "cache_reused": 1839,
-    "api_attempts": 9,
-    "omdb_success": 9,
+    "cache_reused": 1844,
+    "api_attempts": 4,
+    "omdb_success": 4,
     "omdb_not_found": 0,
     "omdb_errors": 0,
     "stale_preserved": 0,
     "partial_records": 0,
     "records_missing_enrichment": 0,
-    "records_due_monthly_refresh": 9,
+    "records_due_monthly_refresh": 4,
     "records_deferred_retry": 0,
     "poster_reused": 1678,
     "poster_attempts": 96,
@@ -35,8 +35,8 @@
         "label": "key-1",
         "fingerprint": "85c6a9535c01",
         "status": "active",
-        "requests_this_run": 3,
-        "success_this_run": 3,
+        "requests_this_run": 1,
+        "success_this_run": 1,
         "not_found_this_run": 0,
         "errors_this_run": 0,
         "last_error": ""
@@ -45,8 +45,8 @@
         "label": "key-2",
         "fingerprint": "409c1abd8842",
         "status": "active",
-        "requests_this_run": 2,
-        "success_this_run": 2,
+        "requests_this_run": 1,
+        "success_this_run": 1,
         "not_found_this_run": 0,
         "errors_this_run": 0,
         "last_error": ""
@@ -55,8 +55,8 @@
         "label": "key-3",
         "fingerprint": "b9708d2c4dbb",
         "status": "active",
-        "requests_this_run": 2,
-        "success_this_run": 2,
+        "requests_this_run": 1,
+        "success_this_run": 1,
         "not_found_this_run": 0,
         "errors_this_run": 0,
         "last_error": ""
@@ -65,8 +65,8 @@
         "label": "key-4",
         "fingerprint": "2caed1031b1c",
         "status": "active",
-        "requests_this_run": 2,
-        "success_this_run": 2,
+        "requests_this_run": 1,
+        "success_this_run": 1,
         "not_found_this_run": 0,
         "errors_this_run": 0,
         "last_error": ""
@@ -3703,6 +3703,10 @@
           "Value": "6.2/10"
         },
         {
+          "Source": "Rotten Tomatoes",
+          "Value": "42%"
+        },
+        {
           "Source": "Metacritic",
           "Value": "49/100"
         }
@@ -3735,6 +3739,10 @@
             "Value": "6.2/10"
           },
           {
+            "Source": "Rotten Tomatoes",
+            "Value": "42%"
+          },
+          {
             "Source": "Metacritic",
             "Value": "49/100"
           }
@@ -3751,10 +3759,10 @@
         "Response": "True"
       },
       "omdb_found": true,
-      "data_status": "cached",
-      "data_fetched_at": "2026-12-01T01:51:24.432304+00:00",
-      "cache_updated_at": "2026-12-01T01:51:24.432304+00:00",
-      "last_api_attempt_at": "2026-12-01T01:51:24.432304+00:00",
+      "data_status": "fresh",
+      "data_fetched_at": "2026-12-31T06:06:27.139099+00:00",
+      "cache_updated_at": "2026-12-31T06:06:27.139099+00:00",
+      "last_api_attempt_at": "2026-12-31T06:06:27.139099+00:00",
       "next_retry_at": "",
       "failure_count": 0,
       "data_stale_reason": "",
@@ -3852,10 +3860,10 @@
         "Response": "True"
       },
       "omdb_found": true,
-      "data_status": "cached",
-      "data_fetched_at": "2026-12-01T01:51:24.505569+00:00",
-      "cache_updated_at": "2026-12-01T01:51:24.505569+00:00",
-      "last_api_attempt_at": "2026-12-01T01:51:24.505569+00:00",
+      "data_status": "fresh",
+      "data_fetched_at": "2026-12-31T06:06:27.177836+00:00",
+      "cache_updated_at": "2026-12-31T06:06:27.177836+00:00",
+      "last_api_attempt_at": "2026-12-31T06:06:27.177836+00:00",
       "next_retry_at": "",
       "failure_count": 0,
       "data_stale_reason": "",
@@ -3953,10 +3961,10 @@
         "Response": "True"
       },
       "omdb_found": true,
-      "data_status": "cached",
-      "data_fetched_at": "2026-12-01T01:51:24.577972+00:00",
-      "cache_updated_at": "2026-12-01T01:51:24.577972+00:00",
-      "last_api_attempt_at": "2026-12-01T01:51:24.577972+00:00",
+      "data_status": "fresh",
+      "data_fetched_at": "2026-12-31T06:06:27.228400+00:00",
+      "cache_updated_at": "2026-12-31T06:06:27.228400+00:00",
+      "last_api_attempt_at": "2026-12-31T06:06:27.228400+00:00",
       "next_retry_at": "",
       "failure_count": 0,
       "data_stale_reason": "",
@@ -4054,10 +4062,10 @@
         "Response": "True"
       },
       "omdb_found": true,
-      "data_status": "cached",
-      "data_fetched_at": "2026-12-01T01:51:24.671802+00:00",
-      "cache_updated_at": "2026-12-01T01:51:24.671802+00:00",
-      "last_api_attempt_at": "2026-12-01T01:51:24.671802+00:00",
+      "data_status": "fresh",
+      "data_fetched_at": "2026-12-31T06:06:27.268094+00:00",
+      "cache_updated_at": "2026-12-31T06:06:27.268094+00:00",
+      "last_api_attempt_at": "2026-12-31T06:06:27.268094+00:00",
       "next_retry_at": "",
       "failure_count": 0,
       "data_stale_reason": "",
@@ -6807,7 +6815,7 @@
         "Response": "True"
       },
       "omdb_found": true,
-      "data_status": "fresh",
+      "data_status": "cached",
       "data_fetched_at": "2026-12-30T19:26:26.192161+00:00",
       "cache_updated_at": "2026-12-30T19:26:26.192161+00:00",
       "last_api_attempt_at": "2026-12-30T19:26:26.192161+00:00",
@@ -6915,7 +6923,7 @@
         "Response": "True"
       },
       "omdb_found": true,
-      "data_status": "fresh",
+      "data_status": "cached",
       "data_fetched_at": "2026-12-30T19:26:26.286946+00:00",
       "cache_updated_at": "2026-12-30T19:26:26.286946+00:00",
       "last_api_attempt_at": "2026-12-30T19:26:26.286946+00:00",
@@ -7035,7 +7043,7 @@
         "Response": "True"
       },
       "omdb_found": true,
-      "data_status": "fresh",
+      "data_status": "cached",
       "data_fetched_at": "2026-12-30T19:26:26.385984+00:00",
       "cache_updated_at": "2026-12-30T19:26:26.385984+00:00",
       "last_api_attempt_at": "2026-12-30T19:26:26.385984+00:00",
@@ -7153,7 +7161,7 @@
         "Response": "True"
       },
       "omdb_found": true,
-      "data_status": "fresh",
+      "data_status": "cached",
       "data_fetched_at": "2026-12-30T19:26:26.476220+00:00",
       "cache_updated_at": "2026-12-30T19:26:26.476220+00:00",
       "last_api_attempt_at": "2026-12-30T19:26:26.476220+00:00",
@@ -7271,7 +7279,7 @@
         "Response": "True"
       },
       "omdb_found": true,
-      "data_status": "fresh",
+      "data_status": "cached",
       "data_fetched_at": "2026-12-30T19:26:26.566996+00:00",
       "cache_updated_at": "2026-12-30T19:26:26.566996+00:00",
       "last_api_attempt_at": "2026-12-30T19:26:26.566996+00:00",
@@ -7370,7 +7378,7 @@
         "Response": "True"
       },
       "omdb_found": true,
-      "data_status": "fresh",
+      "data_status": "cached",
       "data_fetched_at": "2026-12-30T19:26:26.656459+00:00",
       "cache_updated_at": "2026-12-30T19:26:26.656459+00:00",
       "last_api_attempt_at": "2026-12-30T19:26:26.656459+00:00",
@@ -7490,7 +7498,7 @@
         "Response": "True"
       },
       "omdb_found": true,
-      "data_status": "fresh",
+      "data_status": "cached",
       "data_fetched_at": "2026-12-30T19:26:26.744619+00:00",
       "cache_updated_at": "2026-12-30T19:26:26.744619+00:00",
       "last_api_attempt_at": "2026-12-30T19:26:26.744619+00:00",
@@ -7608,7 +7616,7 @@
         "Response": "True"
       },
       "omdb_found": true,
-      "data_status": "fresh",
+      "data_status": "cached",
       "data_fetched_at": "2026-12-30T19:26:26.833391+00:00",
       "cache_updated_at": "2026-12-30T19:26:26.833391+00:00",
       "last_api_attempt_at": "2026-12-30T19:26:26.833391+00:00",
@@ -7707,7 +7715,7 @@
         "Response": "True"
       },
       "omdb_found": true,
-      "data_status": "fresh",
+      "data_status": "cached",
       "data_fetched_at": "2026-12-30T19:26:26.924689+00:00",
       "cache_updated_at": "2026-12-30T19:26:26.924689+00:00",
       "last_api_attempt_at": "2026-12-30T19:26:26.924689+00:00",
